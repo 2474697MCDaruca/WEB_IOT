@@ -1,0 +1,37 @@
+/* Shared motion layer: no geometry, palette, or business logic changes. */
+@media (prefers-reduced-motion: no-preference) {
+ html {scroll-behavior:smooth;}
+ .btn,button,.nav-link,.auth-tabs a,.dropdown-item {transition:transform 160ms ease,opacity 160ms ease,background-color 160ms ease,border-color 160ms ease,color 160ms ease,box-shadow 160ms ease;}
+ .btn:active:not(:disabled),button:active:not(:disabled){transform:scale(.98);}
+ .form-control,.form-select,.form-check-input {transition:border-color 160ms ease,box-shadow 160ms ease,background-color 160ms ease;}
+ .stat-card,.facility-gallery-card,.booking-room-card,.device-card {transition:transform 200ms ease,box-shadow 200ms ease;}
+ .facility-photo,.facility-details-image,.booking-room-photo,.facility-gallery-card img {transition:transform 250ms ease,opacity 200ms ease;}
+ .modal.fade .modal-dialog {transition:transform 220ms ease-out;}
+ .offcanvas {transition:transform 240ms ease-out;}
+ .dropdown-menu.show {animation:mnb-menu-in 140ms ease-out;}
+ .swal2-show {animation:mnb-dialog-in 200ms ease-out!important;}
+ .swal2-hide {animation:mnb-dialog-out 140ms ease-in!important;}
+ .workspace>.page-heading,.workspace>.welcome-banner,.booking-step,#authFields {animation:mnb-enter 200ms ease-out;}
+ .facility-gallery-grid>.facility-gallery-card {animation:mnb-enter 200ms ease-out;}
+ @media (hover:hover) and (pointer:fine) {
+  .btn:hover:not(:disabled),button.nav-link:hover {transform:translateY(-1px);}
+  .stat-card:hover,.facility-gallery-card:hover,.booking-room-card:hover,.device-card:hover {transform:translateY(-2px);}
+  .facility-photo-trigger:hover .facility-photo {transform:scale(1.025);}
+ }
+}
+@keyframes mnb-enter {from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@keyframes mnb-menu-in {from{opacity:0}to{opacity:1}}
+@keyframes mnb-dialog-in {from{opacity:0;transform:translateY(6px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes mnb-dialog-out {from{opacity:1}to{opacity:0}}
+@media (prefers-reduced-motion: reduce) {
+ html {scroll-behavior:auto!important;}
+ *,*::before,*::after {animation:none!important;transition:none!important;scroll-behavior:auto!important;}
+}
+@media print {*,*::before,*::after{animation:none!important;transition:none!important;transform:none!important;}}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+    .resort-workspace .workspace > :is(.panel, .stat-grid, .dashboard-columns, .facility-gallery) {
+        animation: mnb-enter 240ms ease-out;
+    }
+    .resort-workspace .sidebar .nav-link:focus-visible { transition: none; }
+}

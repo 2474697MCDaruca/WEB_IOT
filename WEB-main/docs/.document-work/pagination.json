@@ -1,0 +1,822 @@
+﻿[
+    {
+        "page":  1,
+        "text":  "Resort360"
+    },
+    {
+        "page":  1,
+        "text":  "MNB Beach Resort"
+    },
+    {
+        "page":  1,
+        "text":  "Web Systems and Technologies\u000bProject Documentation"
+    },
+    {
+        "page":  1,
+        "text":  "Submitted by:"
+    },
+    {
+        "page":  1,
+        "text":  "[Given Name Middle Name Surname 1] [Given Name Middle Name Surname 2] [Given Name Middle Name Surname 3] [Given Name Middle Name Surname 4] [Given Name Middle Name Surname 5]"
+    },
+    {
+        "page":  2,
+        "text":  "TABLE OF CONTENTS"
+    },
+    {
+        "page":  2,
+        "text":  "I. INTRODUCTION"
+    },
+    {
+        "page":  2,
+        "text":  "II. PURPOSE OF THE PROJECT"
+    },
+    {
+        "page":  2,
+        "text":  "III. INTENDED AUDIENCE"
+    },
+    {
+        "page":  2,
+        "text":  "IV. SCOPE AND LIMITATION"
+    },
+    {
+        "page":  2,
+        "text":  "V. HARDWARE AND SOFTWARE NEEDED"
+    },
+    {
+        "page":  2,
+        "text":  "VI. TECHNOLOGY STACK USED"
+    },
+    {
+        "page":  2,
+        "text":  "VII. SCREENSHOTS OF THE SYSTEM"
+    },
+    {
+        "page":  2,
+        "text":  "VIII. USER MANUAL"
+    },
+    {
+        "page":  2,
+        "text":  "IX. CONCLUSION"
+    },
+    {
+        "page":  2,
+        "text":  "X. RECOMMENDATION"
+    },
+    {
+        "page":  2,
+        "text":  "XI. CURRICULUM VITAE"
+    },
+    {
+        "page":  3,
+        "text":  "INTRODUCTION"
+    },
+    {
+        "page":  3,
+        "text":  "MNB Beach Resort is the client organization for Resort360, a web application for coordinating accommodation reservations and resort operations. The system organizes rooms and cottages, guest records, payments, maintenance concerns and temperature readings in one workspace. Its users are the resort administrator, reception personnel, resort staff and registered guests."
+    },
+    {
+        "page":  3,
+        "text":  "Resort360 supports the guest journey from account registration and room selection to reservation review, payment verification, arrival and departure. This document explains the project purpose, intended users, implemented scope, technical requirements and operating procedures. It also describes the conditions needed for email communication, electronic payment verification and ESP32 temperature monitoring."
+    },
+    {
+        "page":  3,
+        "text":  "PURPOSE OF THE PROJECT"
+    },
+    {
+        "page":  3,
+        "text":  "• Centralize reservations, guest information and accommodation availability so authorized personnel can retrieve consistent records."
+    },
+    {
+        "page":  3,
+        "text":  "• Allow guests to check dates, compare rooms or cottages and submit reservations through their own accounts."
+    },
+    {
+        "page":  3,
+        "text":  "• Track payment slips, verified receipts, outstanding balances and cancellation settlements while preserving transaction history."
+    },
+    {
+        "page":  3,
+        "text":  "• Support daily operations through maintenance tracking, guest requests, notifications and temperature monitoring."
+    },
+    {
+        "page":  3,
+        "text":  "• Provide role-based dashboards, searchable records and management reports for reviewing resort activity."
+    },
+    {
+        "page":  4,
+        "text":  "INTENDED AUDIENCE"
+    },
+    {
+        "page":  4,
+        "text":  "Administrator or resort owner"
+    },
+    {
+        "page":  4,
+        "text":  "The administrator manages accounts and permissions, accommodation details, reservations, payments, maintenance and monitoring devices. Management also uses reports, audit records and daily operation summaries. Administrator-only actions include payment voiding, device key management and reschedule quotations."
+    },
+    {
+        "page":  4,
+        "text":  "Receptionist"
+    },
+    {
+        "page":  4,
+        "text":  "Reception personnel manage guest records and reservations, confirm or reject requests, record verified payments and coordinate check-in and check-out. They respond to guest service and support requests and review cancellation settlements within their authorized workflow."
+    },
+    {
+        "page":  4,
+        "text":  "Resort staff"
+    },
+    {
+        "page":  4,
+        "text":  "Staff members use facility information, maintenance tasks and temperature monitoring to support resort upkeep. Their role does not grant access to guest administration, financial reports or account management."
+    },
+    {
+        "page":  4,
+        "text":  "Registered guest"
+    },
+    {
+        "page":  4,
+        "text":  "Guests use their own accounts to check available accommodations, submit and monitor reservations, view payment slips and receipts, request a reschedule, cancel eligible bookings and send service or support requests. They can update their profile, review announcements and submit feedback after a completed stay."
+    },
+    {
+        "page":  4,
+        "text":  "Project evaluators and future maintainers"
+    },
+    {
+        "page":  4,
+        "text":  "Faculty evaluators can use this documentation to understand the system and its boundaries. Future developers and technical personnel can use the technology descriptions and setup procedures when maintaining the application, configuring its services or preparing acceptance tests."
+    },
+    {
+        "page":  5,
+        "text":  "SCOPE AND LIMITATION"
+    },
+    {
+        "page":  5,
+        "text":  "Scope"
+    },
+    {
+        "page":  5,
+        "text":  "• Account access: registration, sign-in and sign-out, profile updates, password changes, email recovery codes and administrator-assisted account recovery."
+    },
+    {
+        "page":  5,
+        "text":  "• Reservations: date and capacity checks, a four-step booking wizard, multi-room submissions, a staff calendar, pending edits, confirmation, rejection, cancellation, check-in and check-out."
+    },
+    {
+        "page":  5,
+        "text":  "• Accommodation and guest records: room and cottage descriptions, capacity, nightly rates, availability, guest history, search, sorting, pagination and archive or restore actions."
+    },
+    {
+        "page":  5,
+        "text":  "• Payments: full-balance or 50% reservation-fee selections, cash and configured merchant QR options, proof submission, staff verification, receipts, balances, controlled voiding and separate cancellation settlement records."
+    },
+    {
+        "page":  5,
+        "text":  "• Guest coordination: service and support requests with image attachments, arrival preferences, announcements, post-stay feedback and administrator-quoted rescheduling."
+    },
+    {
+        "page":  5,
+        "text":  "• Operations: maintenance assignments, temperature devices and history, role-based dashboards, in-app notifications, audit history and filtered report exports."
+    },
+    {
+        "page":  5,
+        "text":  "• Communication: SMTP password recovery and queued booking-related emails when the mail service and email worker are configured."
+    },
+    {
+        "page":  6,
+        "text":  "Limitations"
+    },
+    {
+        "page":  6,
+        "text":  "• The application serves one resort. It does not implement multi-property administration, payroll, inventory accounting or a complete accounting system."
+    },
+    {
+        "page":  6,
+        "text":  "• Each reservation is priced by nights for one accommodation unit. A grouped request creates separate per-unit records. Day-tour descriptions in room text do not establish a separate day-use pricing engine."
+    },
+    {
+        "page":  6,
+        "text":  "• Pending, confirmed and checked-in reservations block conflicting dates. Pending requests have no automatic expiry, so personnel must review abandoned requests."
+    },
+    {
+        "page":  6,
+        "text":  "• Merchant QR payments require external payment by the guest and verification by reception. Uploading a screenshot is not proof that funds were received. The application does not directly charge a wallet or send refunds."
+    },
+    {
+        "page":  6,
+        "text":  "• Demo checkout code exists but is disabled in the current configuration. Historical demo receipts are marked as simulations and must not be treated as actual cash received."
+    },
+    {
+        "page":  6,
+        "text":  "• Email depends on valid SMTP settings and network access. Queued reservation messages also require the background worker. SMTP acceptance does not guarantee inbox delivery."
+    },
+    {
+        "page":  6,
+        "text":  "• Temperature monitoring requires compatible hardware, power and network connectivity. Historical software tests exercised HTTP ingestion; they did not establish physical sensor accuracy or safety certification."
+    },
+    {
+        "page":  6,
+        "text":  "• Production capacity, recovery targets and real-world stakeholder acceptance require deployment testing. Historical test counts do not certify every later code change."
+    },
+    {
+        "page":  7,
+        "text":  "HARDWARE AND SOFTWARE NEEDED"
+    },
+    {
+        "page":  7,
+        "text":  "Hardware"
+    },
+    {
+        "page":  7,
+        "text":  "A host computer must run the Apache web server, PHP application and MariaDB or MySQL database. A desktop, laptop, tablet or smartphone with a modern browser can act as a client. Other devices need a network connection to the host; localhost refers only to the device on which the browser is running."
+    },
+    {
+        "page":  7,
+        "text":  "For a small classroom demonstration, a dual-core computer with 4 GB RAM and several gigabytes of free storage is a practical starting point, not a measured minimum. Additional storage is needed for uploaded payment proofs, database records and backups. A stable local router or access point is needed for multiple clients and the sensor."
+    },
+    {
+        "page":  7,
+        "text":  "Temperature monitoring additionally requires an ESP32 development board, a DHT22 sensor, a suitable USB cable and power supply, and the wiring required by the sensor module. The supplied example uses GPIO 4. Physical wiring and calibration must be checked before field deployment."
+    },
+    {
+        "page":  7,
+        "text":  "Software"
+    },
+    {
+        "page":  7,
+        "text":  "• Windows with XAMPP or an equivalent Apache and PHP 8 environment; MariaDB 10.4 or MySQL 8 compatible database support."
+    },
+    {
+        "page":  7,
+        "text":  "• PHP extensions for PDO MySQL, sessions, mbstring, iconv and fileinfo; writable private storage and session directories."
+    },
+    {
+        "page":  7,
+        "text":  "• A modern browser such as Chrome, Edge or Firefox. The recorded browser checks used Chrome; other browsers should be included in acceptance testing."
+    },
+    {
+        "page":  7,
+        "text":  "• Composer dependencies, including PHPMailer, and a configured SMTP account for email functions. Core pages use locally bundled frontend libraries."
+    },
+    {
+        "page":  7,
+        "text":  "• Arduino IDE, ESP32 board support and the Adafruit DHT and Unified Sensor libraries when uploading the optional sensor firmware."
+    },
+    {
+        "page":  7,
+        "text":  "• A code editor for maintenance and phpMyAdmin or an equivalent database tool for controlled import, export and backup operations."
+    },
+    {
+        "page":  8,
+        "text":  "TECHNOLOGY STACK USED"
+    },
+    {
+        "page":  8,
+        "text":  "Interface and browser behavior"
+    },
+    {
+        "page":  8,
+        "text":  "HTML and CSS define the pages and visual layout. Bootstrap 5 provides the responsive grid, navigation, forms and modal components, while Bootstrap Icons supplies interface symbols. Vanilla JavaScript and the Fetch API update records, availability and dashboards without requiring a full page reload. Chart.js presents summaries and temperature trends. SweetAlert2 provides confirmation and feedback dialogs."
+    },
+    {
+        "page":  8,
+        "text":  "Application and database"
+    },
+    {
+        "page":  8,
+        "text":  "Native PHP 8 handles routes, sessions, permission checks, validation and business workflows. Apache serves the application and enforces private-directory rules. PDO prepared statements connect PHP to MariaDB or MySQL. InnoDB transactions and row locks protect allocation and payment updates; stored decimal amounts and integer-cent calculations support consistent balances."
+    },
+    {
+        "page":  8,
+        "text":  "The database links users to roles and optional guest profiles. Reservations connect guests to facilities, with optional reservation groups and multiple payment entries. Related records support maintenance, monitoring, guest requests, feedback, payment slips, reschedule requests, email delivery and cancellation settlements. Historical business records are retained when master records are archived."
+    },
+    {
+        "page":  8,
+        "text":  "Communication and supporting libraries"
+    },
+    {
+        "page":  8,
+        "text":  "PHPMailer sends email through configured SMTP. A PHP worker processes queued reservation emails. FPDF generates PDF reports, while CSV and Excel-compatible SpreadsheetML exports support further review. The bundled QR library supports the optional demonstration checkout. ESP32 firmware posts temperature samples to the PHP sensor endpoint using a device bearer key."
+    },
+    {
+        "page":  8,
+        "text":  "Security controls"
+    },
+    {
+        "page":  8,
+        "text":  "The application applies role-based authorization, guest ownership checks, password hashing, session renewal, idle expiry, CSRF validation, output escaping and request validation. Device secrets and reset credentials are stored as hashes. Upload endpoints validate image types and restrict access to attachments. These controls still require deployment configuration and ongoing security review."
+    },
+    {
+        "page":  9,
+        "text":  "SCREENSHOTS OF THE SYSTEM"
+    },
+    {
+        "page":  9,
+        "text":  "The following project captures illustrate the public page and operating modules. Test accounts, balances and temperatures shown are demonstration data. Captures from earlier revisions may use older menu labels; the user manual describes the current source behavior."
+    },
+    {
+        "page":  9,
+        "text":  "/"
+    },
+    {
+        "page":  9,
+        "text":  "Figure 1 Public landing page with resort introduction and sign-in access"
+    },
+    {
+        "page":  9,
+        "text":  "The public page introduces the resort and explains how to begin a reservation. Guests sign in to access accommodation availability and booking functions in their workspace."
+    },
+    {
+        "page":  10,
+        "text":  "Administrator dashboard"
+    },
+    {
+        "page":  10,
+        "text":  "/"
+    },
+    {
+        "page":  10,
+        "text":  "Figure 2 Administrator overview showing summary cards and daily operation queues"
+    },
+    {
+        "page":  10,
+        "text":  "The dashboard summarizes reservations, pending requests, occupancy and recorded payments. Daily operation queues help authorized personnel locate arrivals, departures, overdue check-outs and outstanding balances. This screenshot is the upper viewport of an earlier test capture."
+    },
+    {
+        "page":  11,
+        "text":  "Temperature monitoring"
+    },
+    {
+        "page":  11,
+        "text":  "/"
+    },
+    {
+        "page":  11,
+        "text":  "Figure 3 Facility monitoring with the latest reading and a stale connection indicator"
+    },
+    {
+        "page":  11,
+        "text":  "Each device is associated with a facility. The screen shows temperature, configured thresholds and the last received timestamp. A stale indicator warns that the displayed value is old; it does not confirm that the current temperature is unchanged."
+    },
+    {
+        "page":  11,
+        "text":  "Temperature history provides a separate view of received samples and time-based trends. The illustrated reading came from software testing and is not evidence of an installed or calibrated physical sensor."
+    },
+    {
+        "page":  12,
+        "text":  "USER MANUAL"
+    },
+    {
+        "page":  12,
+        "text":  "Initial setup on a new computer"
+    },
+    {
+        "page":  12,
+        "text":  "1. Start Apache and MySQL in XAMPP. Place the project in the web server directory, for example C:\\xampp\\htdocs\\webngakingbaby. Keep index.php directly inside the project folder."
+    },
+    {
+        "page":  12,
+        "text":  "2. Create an empty resort360 database and import database/database.sql. Alternatively, use the supplied CLI installer after configuring an empty target database. Never import the initial schema over a database containing operating records."
+    },
+    {
+        "page":  12,
+        "text":  "3. Copy config/local.example.php to config/local.php and enter the database connection settings. Keep credentials private. Ensure Apache can write to storage and storage/sessions."
+    },
+    {
+        "page":  12,
+        "text":  "4. For an existing database, back it up and apply the migrations required by its current schema. The tools directory contains migrations for reservations, payment proofs, guest features, communication and settlements. Check the applicable migration before running it."
+    },
+    {
+        "page":  12,
+        "text":  "5. Run tools/setup.php with the XAMPP PHP executable in a private terminal to create the first administrator. Use Team \u0026 accounts to create reception and staff accounts. Guests register through the sign-in page."
+    },
+    {
+        "page":  12,
+        "text":  "6. Open http://localhost/webngakingbaby/ on the host. For another network device, use the host computer’s LAN address. Verify accommodation names, capacities, prices and policies before accepting actual reservations."
+    },
+    {
+        "page":  12,
+        "text":  "Optional services"
+    },
+    {
+        "page":  12,
+        "text":  "Install Composer dependencies if needed and configure SMTP in the private local configuration. Run tools/start_reservation_email_worker.ps1 while queued reservation email delivery is required; restart the worker after a computer restart. Configure the resort’s actual merchant QR files through config/payment_options.php and verify each destination before use. Keep demo checkout disabled for real payment operations."
+    },
+    {
+        "page":  13,
+        "text":  "Guest account and reservation"
+    },
+    {
+        "page":  13,
+        "text":  "1. Open the public page and select the sign-in option. Register a guest account if you do not already have one, then sign in with your email and password."
+    },
+    {
+        "page":  13,
+        "text":  "2. Open Reservations or the booking area and choose New reservation. Enter the arrival date, departure date and number of guests."
+    },
+    {
+        "page":  13,
+        "text":  "3. Review available rooms or cottages, capacities and quoted totals. Use the booking wizard to select suitable accommodation and allocate guests when more than one unit is needed."
+    },
+    {
+        "page":  13,
+        "text":  "4. Complete the guest and booking details. Review the dates, unit selection, guest count, rate and total before submitting."
+    },
+    {
+        "page":  13,
+        "text":  "5. Save the booking reference. A new request is pending until authorized personnel review it. A grouped request has separate reservation records, balances and status for each accommodation."
+    },
+    {
+        "page":  13,
+        "text":  "6. Open your reservation details to check progress. Pending bookings can be edited subject to validation. Confirmed or checked-in bookings follow their permitted status workflow rather than unrestricted editing."
+    },
+    {
+        "page":  13,
+        "text":  "Guest payment process"
+    },
+    {
+        "page":  13,
+        "text":  "1. Open the payment slip associated with the booking. Choose an available cash or electronic payment option and review the cancellation policy."
+    },
+    {
+        "page":  13,
+        "text":  "2. Choose the amount needed to reach the 50% reservation fee or choose the full outstanding balance. After the 50% amount is covered, select the remaining balance when settling the booking."
+    },
+    {
+        "page":  13,
+        "text":  "3. For cash, arrange payment with reception. For a configured merchant QR, complete the transfer outside the application, check the merchant and amount, then provide the transaction reference and a valid receipt image where requested."
+    },
+    {
+        "page":  13,
+        "text":  "4. Wait for reception to verify actual receipt of funds. Check the updated slip, receipt and balance after verification. A pending slip or uploaded screenshot is not a paid receipt."
+    },
+    {
+        "page":  14,
+        "text":  "Guest changes and assistance"
+    },
+    {
+        "page":  14,
+        "text":  "Rescheduling a confirmed reservation"
+    },
+    {
+        "page":  14,
+        "text":  "Open the confirmed reservation, request different dates and provide a reason. The administrator reviews availability and quotes any additional fee. Review the new total and accept or decline the quote. Original dates remain in effect until acceptance. The server checks availability again, preserves recorded payment credit and updates the payment slip after acceptance."
+    },
+    {
+        "page":  14,
+        "text":  "Cancellation and settlement"
+    },
+    {
+        "page":  14,
+        "text":  "Cancel an eligible pending or confirmed reservation through its available action. Review the policy before confirming. The implemented guest-cancellation policy treats 50% of the booking total as a non-refundable reservation fee. Reception reviews any recorded payments and the remaining settlement; resort-initiated cancellations are handled separately. Refund entries record money already returned outside the system and do not initiate a transfer."
+    },
+    {
+        "page":  14,
+        "text":  "Service requests and feedback"
+    },
+    {
+        "page":  14,
+        "text":  "Use the service or support area to choose a category, enter a subject and describe the concern. Link your own reservation when relevant, select priority and preferred service time where offered, and attach a valid image if needed. Check the response and status. When personnel have addressed an in-progress request, use the available resolution confirmation."
+    },
+    {
+        "page":  14,
+        "text":  "Review announcements and update arrival preferences for an eligible upcoming stay. After check-out, submit a rating and optional review for the completed reservation. Only one feedback entry is accepted per stay. A valid email feedback link can also be used when supplied by the system."
+    },
+    {
+        "page":  14,
+        "text":  "Password recovery and account safety"
+    },
+    {
+        "page":  14,
+        "text":  "Choose Forgot password on the sign-in page, request the email code and enter the received 8-digit code with a new password before its 30-minute expiry. If email is unavailable, contact an administrator for identity-verified recovery. Deactivated accounts require reactivation. Sign out after using a shared device."
+    },
+    {
+        "page":  15,
+        "text":  "Reception and reservation management"
+    },
+    {
+        "page":  15,
+        "text":  "1. Sign in with a receptionist or administrator account. Review the dashboard and reservation calendar to identify pending requests, arrivals, departures and outstanding balances."
+    },
+    {
+        "page":  15,
+        "text":  "2. Search Reservations by reference, guest, dates or status. Open the details and check the selected unit, capacity, dates and quoted total before confirming or rejecting a pending request."
+    },
+    {
+        "page":  15,
+        "text":  "3. Create or update guest records when handling a walk-in or assisted booking. Select an available room or cottage; the server rechecks capacity and date conflicts when saving."
+    },
+    {
+        "page":  15,
+        "text":  "4. Open the payment slip or payment ledger. Verify cash or the actual transfer received, match the amount and reference, and record the receipt. Do not use a screenshot alone as verification."
+    },
+    {
+        "page":  15,
+        "text":  "5. Check in a confirmed reservation within its reserved stay. Before check-out, review all receipts and settle the outstanding balance. The system rejects check-out while a balance remains."
+    },
+    {
+        "page":  15,
+        "text":  "6. Respond to guest requests, review cancellations and coordinate any settlement. Keep a clear explanation of actions taken. An administrator must review and quote reschedule requests."
+    },
+    {
+        "page":  15,
+        "text":  "7. If a payment was recorded incorrectly, refer it to an administrator for a reasoned void. Preserve the original ledger entry and record the appropriate correction rather than deleting history."
+    },
+    {
+        "page":  15,
+        "text":  "Booking rules to remember"
+    },
+    {
+        "page":  15,
+        "text":  "Arrival is included and departure is excluded when detecting overlaps, so a departing guest and an arriving guest can use the same unit on the same date. Pending, confirmed and checked-in reservations reserve inventory. A maintenance ticket does not automatically change room availability; an authorized administrator manages that state separately."
+    },
+    {
+        "page":  15,
+        "text":  "For a multi-room submission, review each reservation and balance individually. A shared group reference does not make confirmation, cancellation or payment status a single group-wide action."
+    },
+    {
+        "page":  16,
+        "text":  "Administration and resort staff"
+    },
+    {
+        "page":  16,
+        "text":  "Accounts and accommodation records"
+    },
+    {
+        "page":  16,
+        "text":  "Administrators open Team \u0026 accounts to create accounts, set roles, activate or deactivate access and issue recovery credentials. The last active administrator cannot be removed through demotion or deactivation. In Rooms \u0026 cottages, maintain the name, type, capacity, nightly rate and description. Resolve active reservations before archiving or making a conflicting availability change."
+    },
+    {
+        "page":  16,
+        "text":  "Maintenance and monitoring"
+    },
+    {
+        "page":  16,
+        "text":  "Authorized staff open Maintenance, select a facility, describe the issue and set its priority and assignment. Update the task from open to in progress and provide resolution details before completion. Review monitoring indicators and temperature history as part of facility checks."
+    },
+    {
+        "page":  16,
+        "text":  "An administrator adds a monitoring device and saves its one-time key privately. Configure the ESP32 with the host LAN endpoint api/sensor.php and the supplied device key, then upload the firmware. Confirm incoming readings and deliberately stop samples to verify stale detection. Compare the physical sensor with a reference instrument before relying on it operationally."
+    },
+    {
+        "page":  16,
+        "text":  "Reports and audit history"
+    },
+    {
+        "page":  16,
+        "text":  "Administrators select a report, apply date and text filters, and review the results before printing or downloading CSV, Excel-compatible XLS or PDF output. Use the same filters when comparing exports and dashboards. Review the Activity log for important record changes and confirm that demo entries are not reported as actual money received."
+    },
+    {
+        "page":  16,
+        "text":  "Routine backup and recovery"
+    },
+    {
+        "page":  16,
+        "text":  "Export the database to a protected location outside the public web directory and back up private uploaded payment proofs in storage/payment-proofs. Protect configuration secrets separately. Test restoration to a different database before relying on a backup. Establish an approved backup frequency, retention period and responsible person for actual operation."
+    },
+    {
+        "page":  17,
+        "text":  "Common problems and corrective actions"
+    },
+    {
+        "page":  17,
+        "text":  "The page or database cannot be reached"
+    },
+    {
+        "page":  17,
+        "text":  "Check that Apache and MySQL are running and that the URL points to the correct project folder. Confirm the configured database name, port and credentials. On another device, use the server LAN address rather than localhost. Technical personnel can review the private PHP error log without exposing it to guests."
+    },
+    {
+        "page":  17,
+        "text":  "A reservation cannot be saved"
+    },
+    {
+        "page":  17,
+        "text":  "Recheck arrival and departure dates, guest count, unit capacity and availability. Another request may have reserved the unit after the availability screen loaded. Refresh the results and select another valid option. Do not change database rows to bypass conflict checks."
+    },
+    {
+        "page":  17,
+        "text":  "A payment remains pending or check-out is blocked"
+    },
+    {
+        "page":  17,
+        "text":  "Ask reception to match the transfer reference with money actually received. Confirm that the receipt is recorded against the correct reservation and has not been voided. A remaining balance must be settled before check-out. Do not submit the same real transfer twice to resolve a display delay."
+    },
+    {
+        "page":  17,
+        "text":  "An email or temperature update is missing"
+    },
+    {
+        "page":  17,
+        "text":  "For email, check SMTP configuration, network access, the recipient address and the background worker for queued messages. For monitoring, check sensor power, Wi-Fi, endpoint address, device enablement and bearer key. A stale reading is historical information; verify the physical condition separately."
+    },
+    {
+        "page":  17,
+        "text":  "A feature is unavailable to a user"
+    },
+    {
+        "page":  17,
+        "text":  "Confirm the assigned role and account status with an administrator. Guests can view only their own records, and resort staff have a narrower workspace than reception or administration. Reauthenticate after a password reset or expired idle session. Do not share administrator credentials to work around a role restriction."
+    },
+    {
+        "page":  18,
+        "text":  "CONCLUSION"
+    },
+    {
+        "page":  18,
+        "text":  "Resort360 brings reservations, guest records, payments, maintenance and temperature monitoring into a shared web application for MNB Beach Resort. Its role-based workflows connect guest self-service with reception and administration, while transaction controls help preserve booking and payment consistency. Guest requests, feedback, rescheduling and communication features extend support across the stay."
+    },
+    {
+        "page":  18,
+        "text":  "The repository records successful earlier integration and browser checks, including booking conflicts, ownership restrictions, balances and sensor ingestion. The baseline report records 204 checks passed on 14 November 2026; later records describe additional admin checks. These results support the tested versions and scenarios. They do not replace testing of subsequent changes, physical sensor validation or acceptance by resort personnel."
+    },
+    {
+        "page":  18,
+        "text":  "RECOMMENDATION"
+    },
+    {
+        "page":  18,
+        "text":  "• Conduct acceptance testing with the owner, receptionist, staff and guests using approved prices, cancellation policies and realistic reservation scenarios."
+    },
+    {
+        "page":  18,
+        "text":  "• Run the current regression tests after changes, with focused checks for payment verification, proof uploads, cancellation settlement, email delivery and rescheduling."
+    },
+    {
+        "page":  18,
+        "text":  "• Separate demonstration records from actual operating transactions. Keep demo checkout disabled and verify real merchant QR destinations before deployment."
+    },
+    {
+        "page":  18,
+        "text":  "• Configure HTTPS, restricted database access and protected backups before wider network access. Test restoration of the database and uploaded proof files."
+    },
+    {
+        "page":  18,
+        "text":  "• Calibrate the ESP32 sensor, verify network coverage and train personnel to interpret missing or stale readings. Measure system capacity and maintain a documented support process."
+    },
+    {
+        "page":  19,
+        "text":  "CURRICULUM VITAE"
+    },
+    {
+        "page":  19,
+        "text":  "Project member 1"
+    },
+    {
+        "page":  19,
+        "text":  "Full name: [Given name Middle name Surname]"
+    },
+    {
+        "page":  19,
+        "text":  "Email: [Member email]"
+    },
+    {
+        "page":  19,
+        "text":  "Program and year: [Program and year level]"
+    },
+    {
+        "page":  19,
+        "text":  "Education: [Institution and dates]"
+    },
+    {
+        "page":  19,
+        "text":  "Technical skills: [Member skills]"
+    },
+    {
+        "page":  19,
+        "text":  "Project contribution: [Specific work completed]"
+    },
+    {
+        "page":  19,
+        "text":  "Relevant experience or training: [Details]"
+    },
+    {
+        "page":  19,
+        "text":  "Project member 2"
+    },
+    {
+        "page":  19,
+        "text":  "Full name: [Given name Middle name Surname]"
+    },
+    {
+        "page":  19,
+        "text":  "Email: [Member email]"
+    },
+    {
+        "page":  19,
+        "text":  "Program and year: [Program and year level]"
+    },
+    {
+        "page":  19,
+        "text":  "Education: [Institution and dates]"
+    },
+    {
+        "page":  19,
+        "text":  "Technical skills: [Member skills]"
+    },
+    {
+        "page":  19,
+        "text":  "Project contribution: [Specific work completed]"
+    },
+    {
+        "page":  19,
+        "text":  "Relevant experience or training: [Details]"
+    },
+    {
+        "page":  20,
+        "text":  "Project member 3"
+    },
+    {
+        "page":  20,
+        "text":  "Full name: [Given name Middle name Surname]"
+    },
+    {
+        "page":  20,
+        "text":  "Email: [Member email]"
+    },
+    {
+        "page":  20,
+        "text":  "Program and year: [Program and year level]"
+    },
+    {
+        "page":  20,
+        "text":  "Education: [Institution and dates]"
+    },
+    {
+        "page":  20,
+        "text":  "Technical skills: [Member skills]"
+    },
+    {
+        "page":  20,
+        "text":  "Project contribution: [Specific work completed]"
+    },
+    {
+        "page":  20,
+        "text":  "Relevant experience or training: [Details]"
+    },
+    {
+        "page":  20,
+        "text":  "Project member 4"
+    },
+    {
+        "page":  20,
+        "text":  "Full name: [Given name Middle name Surname]"
+    },
+    {
+        "page":  20,
+        "text":  "Email: [Member email]"
+    },
+    {
+        "page":  20,
+        "text":  "Program and year: [Program and year level]"
+    },
+    {
+        "page":  20,
+        "text":  "Education: [Institution and dates]"
+    },
+    {
+        "page":  20,
+        "text":  "Technical skills: [Member skills]"
+    },
+    {
+        "page":  20,
+        "text":  "Project contribution: [Specific work completed]"
+    },
+    {
+        "page":  20,
+        "text":  "Relevant experience or training: [Details]"
+    },
+    {
+        "page":  21,
+        "text":  "Project member 5"
+    },
+    {
+        "page":  21,
+        "text":  "Full name: [Given name Middle name Surname]"
+    },
+    {
+        "page":  21,
+        "text":  "Email: [Member email]"
+    },
+    {
+        "page":  21,
+        "text":  "Program and year: [Program and year level]"
+    },
+    {
+        "page":  21,
+        "text":  "Education: [Institution and dates]"
+    },
+    {
+        "page":  21,
+        "text":  "Technical skills: [Member skills]"
+    },
+    {
+        "page":  21,
+        "text":  "Project contribution: [Specific work completed]"
+    },
+    {
+        "page":  21,
+        "text":  "Relevant experience or training: [Details]"
+    }
+]

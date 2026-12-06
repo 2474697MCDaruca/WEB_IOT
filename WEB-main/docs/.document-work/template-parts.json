@@ -1,0 +1,86 @@
+{
+  "[Content_Types].xml": {
+    "size": 2268,
+    "sha256": "7e31093ced8b1017388f281b1a955e346c14f6148ed382136933164d806aaa9b"
+  },
+  "_rels/.rels": {
+    "size": 737,
+    "sha256": "c30fe099dbcfed4ecc4ae544ccf82f432c8d3bb665e2a301df283738b196d803"
+  },
+  "word/document.xml": {
+    "size": 29430,
+    "sha256": "28b0bcc824031e78f8f6a8e4a7a052b1e5d670e2b37d6476dc3ac95b27a05283"
+  },
+  "word/_rels/document.xml.rels": {
+    "size": 1600,
+    "sha256": "16240ed886ac589a4bca07ea0b7e8f136ca98fa5396ae513c266f22da63f2226"
+  },
+  "word/footnotes.xml": {
+    "size": 3018,
+    "sha256": "24ed22f33cb1d4d80f1fdd8f49e81cb3198e213291e40556fed158717e7b32bc"
+  },
+  "word/endnotes.xml": {
+    "size": 3012,
+    "sha256": "585291e9c0209dc45f8a278ff2037a86585e99024d531e93e45d6e7123fea1c4"
+  },
+  "word/header1.xml": {
+    "size": 36351,
+    "sha256": "9d2dea4cb6ddf525b26b6ad75d099d6692e180dddc5412eef796798b30407161"
+  },
+  "word/footer1.xml": {
+    "size": 3007,
+    "sha256": "7bbe4e8674c5752d5b1d6b36e6ef0b71edf2d8a3ec88b43777620649a8a35fcc"
+  },
+  "word/header2.xml": {
+    "size": 36819,
+    "sha256": "438965daf0701658cd2afcfbf4a65b86343f67e34619498b5cee818be7bc8512"
+  },
+  "word/_rels/header1.xml.rels": {
+    "size": 995,
+    "sha256": "9b97df529edfefa4ab05b03f053bd849164e17af51316fc6b3e122f7797d153b"
+  },
+  "word/_rels/header2.xml.rels": {
+    "size": 995,
+    "sha256": "9b97df529edfefa4ab05b03f053bd849164e17af51316fc6b3e122f7797d153b"
+  },
+  "word/media/image1.png": {
+    "size": 63690,
+    "sha256": "74e8940fc857fb63618db95e9af0ad8beeb4f16777226390724abe79ec8ce8c6"
+  },
+  "word/theme/theme1.xml": {
+    "size": 6992,
+    "sha256": "bf4992e3fa7832e5c68fdbc4ec5189c8e5d347fef03c5ba2522ad704bde5078f"
+  },
+  "word/settings.xml": {
+    "size": 3251,
+    "sha256": "de38bdaa0df528d811593d7d99c79e8af4bbebe26b0cf7427ab4522ef81ee749"
+  },
+  "word/numbering.xml": {
+    "size": 5416,
+    "sha256": "2e33871a77ef6159832129cb5d9212178480a3a3d7f7c1e0c95010088fddeb1d"
+  },
+  "word/styles.xml": {
+    "size": 31707,
+    "sha256": "681ea1f222eb33bb0b66db844bffa91d07da9fb8dc054a2cac771c2834644aa9"
+  },
+  "word/webSettings.xml": {
+    "size": 1018,
+    "sha256": "3346314c93078070b454a95d0485bf9721dade13d89cfaa579cc32645fa7edef"
+  },
+  "word/fontTable.xml": {
+    "size": 2091,
+    "sha256": "9c2d8978e37693b4c25f6b19bbdf675775bc5fbd88383a5afed6757e1907bc9d"
+  },
+  "docProps/core.xml": {
+    "size": 639,
+    "sha256": "6d18e210ac33e299b0bf18d1e8932d1f5a4b97732c547ec1f3d731a325894e8a"
+  },
+  "docProps/app.xml": {
+    "size": 711,
+    "sha256": "a2f481ab80ad2fe7ea18783442077f3d211d91a8fa2229d50d59f24341c76e87"
+  },
+  "docProps/custom.xml": {
+    "size": 935,
+    "sha256": "64824c4952742b1f19175c24acaaa100c910a10c7bd6ab7d56452926e32bd88c"
+  }
+}

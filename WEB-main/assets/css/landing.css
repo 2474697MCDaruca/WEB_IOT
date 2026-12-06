@@ -1,0 +1,995 @@
+.landing-page { background:#fcfbf6; color:#254438; }
+.landing-container { width:min(1180px, calc(100% - 80px)); margin-inline:auto; }
+.landing-header { background:#fcfbf6; border-bottom:1px solid #e7e9de; }
+.landing-header .navbar { min-height:100px; padding-block:20px; }
+.landing-header-controls { display:flex; align-items:center; gap:9px; margin-left:20px; }
+.landing-brand { color:#254438; font-size:27px; }
+.landing-brand:hover { color:#254438; }
+.landing-brand small { color:#6f8473; }
+.landing-brand img{width:220px;height:auto;display:block;border-radius:12px}
+.landing-footer .landing-brand img{width:180px}
+.landing-header .nav-link { font-size:12px; color:#647566; }
+.landing-header .sign-in-link { color:#254438; font-weight:600; }
+.landing-page .btn { border-radius:6px; font-size:12px; padding:14px 21px; }
+.landing-page .btn-primary { --bs-btn-bg:#285840; --bs-btn-border-color:#285840; }
+.landing-page a { text-underline-offset:4px; }
+.landing-page section[id] { scroll-margin-top:24px; }
+.skip-link { position:absolute; top:0; left:15px; padding:12px; background:white; z-index:1100; }
+.hero-section { position:relative; isolation:isolate; display:grid; grid-template-columns:1fr 1fr; gap:50px; align-items:center; min-height:700px; padding-block:70px; }
+.hero-copy { position:relative; z-index:2; }
+.landing-kicker { display:block; font-size:9px; font-weight:650; letter-spacing:1.8px; color:#6b8268; }
+.hero-copy>.landing-kicker { display:flex; align-items:center; gap:9px; }
+.hero-copy>.landing-kicker>span { width:6px; height:6px; background:#92ad6d; border-radius:50%; }
+.hero-copy h1 { font-family:Georgia,'Times New Roman',serif; font-size:clamp(58px,6.6vw,88px); line-height:1.04; font-weight:400; letter-spacing:-4px; margin:28px 0 25px; }
+.hero-copy h1 em { color:#788d59; font-weight:400; }
+.hero-copy>p { font-size:14px; line-height:1.9; color:#788172; max-width:380px; }
+.hero-actions { display:flex; gap:24px; align-items:center; margin:30px 0 40px; }
+.quiet-link { border:0; padding:0; background:none; color:#3b5d42; font-size:11px; font-weight:600; text-decoration:none; }
+.quiet-link:hover { color:#68844f; text-decoration:underline; }
+.hero-detail { display:flex; align-items:center; gap:12px; font-size:9px; color:#849080; line-height:1.8; }
+.hero-detail>i { font-size:24px; color:#829772; }
+.hero-detail strong { font-weight:500; color:#566c54; }
+.hero-divider { height:32px; border-left:1px solid #dde3d2; margin:0 9px; }
+.hero-art { position:absolute; inset:20px -24px 24px 40%; overflow:hidden; border-radius:52px; pointer-events:none; }
+.hero-photo { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 60%; display:block; }
+.section-heading { display:flex; align-items:end; justify-content:space-between; gap:30px; margin-bottom:29px; }
+.section-heading h2,.planning-intro h2,.closing-section h2 { font-family:Georgia,'Times New Roman',serif; font-size:39px; font-weight:400; letter-spacing:-1.4px; line-height:1.17; margin:13px 0 0; }
+.section-heading p { font-size:11px; color:#829078; margin:0; max-width:290px; line-height:1.8; }
+.section-heading .quiet-link { margin-top:8px; }
+.planning-section { background:#eef1e5; border-block:1px solid #e4e8d9; padding-block:66px; }
+.planning-layout { display:grid; grid-template-columns:1fr 1.2fr; gap:100px; }
+.planning-intro h2 { font-size:44px; margin-top:17px; }
+.planning-intro p { font-size:12px; color:#819077; line-height:1.9; max-width:280px; margin:21px 0; }
+.planning-steps article { display:flex; gap:23px; align-items:start; padding:23px 0; border-bottom:1px solid #dce3ce; }
+.planning-steps article:first-child { padding-top:5px; }
+.planning-steps article:last-child { border:0; }
+.planning-steps article>span { font-family:Georgia,serif; color:#9cad85; font-size:29px; line-height:1; }
+.planning-steps article h3 { font-size:15px; font-weight:600; margin:2px 0 11px; }
+.planning-steps article p { font-size:12px; color:#839176; line-height:1.8; margin:0; }
+.planning-steps article>i { font-size:24px; margin-left:auto; padding-left:15px; color:#9dad87; }
+.questions-section { padding-block:78px; max-width:990px; }
+.landing-page .accordion-item { background:transparent; border:0; border-bottom:1px solid #e1e6d7; }
+.landing-page .accordion-button { background:transparent; color:#446040; font-size:13px; font-weight:500; padding:22px 0; box-shadow:none; }
+.landing-page .accordion-button::after { background-size:14px; }
+.landing-page .accordion-body { color:#839075; padding:0 40px 24px 0; font-size:12px; line-height:1.9; }
+.closing-section { position:relative; display:flex; justify-content:space-between; align-items:center; gap:30px; padding:40px; background:#e7edda; border:1px solid #dce5cf; border-radius:12px; overflow:hidden; }
+.closing-section>div,.closing-section>a { position:relative; z-index:1; }
+.closing-section h2 { font-size:33px; }
+.closing-section p { color:#819071; font-size:12px; margin:13px 0 0; }
+.closing-water { position:absolute; right:220px; font-size:150px; color:#d5dfc5; transform:rotate(-15deg); }
+.landing-footer { padding-block:42px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+.landing-footer .brand { font-size:22px; }
+.landing-footer .brand small { font-size:7px; }
+.landing-footer>span { font-size:10px; color:#919c86; }
+.landing-footer>a:last-child { text-decoration:none; font-size:10px; color:#718367; }
+@media (prefers-reduced-motion:no-preference) { html { scroll-behavior:smooth; } }
+@media (max-width:1100px) {
+  .landing-container { width:calc(100% - 48px); }
+  .hero-section { gap:30px; }
+  .hero-copy h1 { font-size:68px; }
+  .hero-actions { gap:17px; flex-wrap:wrap; }
+  .hero-detail { gap:8px; }
+  .hero-detail>i { font-size:20px; }
+  .planning-layout { gap:65px; }
+}
+@media (max-width:767px) {
+  .landing-container { width:calc(100% - 36px); }
+  .landing-header .navbar { min-height:80px; padding-block:17px; }
+  .landing-header-controls { margin-left:auto; }
+  .landing-brand { font-size:24px; }
+  .landing-brand img { width:168px; height:auto; }
+  .landing-header .navbar-nav { padding:20px 0 5px; gap:10px; }
+  .navbar-toggler { border:1px solid #d9e1cf; padding:6px 9px; color:#59734f; }
+  .hero-section { grid-template-columns:1fr; min-height:0; padding-block:42px 24px; gap:12px; }
+  .hero-copy h1 { font-size:66px; letter-spacing:-3px; margin:23px 0; }
+  .hero-copy>p { max-width:460px; font-size:13px; }
+  .hero-actions { margin-block:25px 28px; }
+  .hero-detail { gap:12px; }
+  .hero-art { position:relative; inset:auto; width:min(440px,100%); aspect-ratio:640/620; margin:auto; border-radius:32px; }
+  .section-heading { display:block; }
+  .section-heading p { max-width:100%; margin-top:13px; }
+  .section-heading h2 { font-size:33px; }
+  .planning-section { padding-block:43px; }
+  .planning-layout { grid-template-columns:1fr; gap:32px; }
+  .planning-intro h2 { font-size:38px; }
+  .planning-intro p { max-width:100%; }
+  .planning-steps article { gap:18px; }
+  .planning-steps article>i { padding-left:0; }
+  .questions-section { padding-block:49px; }
+  .closing-section { display:block; padding:30px 24px; }
+  .closing-section h2 { font-size:30px; }
+  .closing-section .btn { margin-top:23px; }
+  .closing-water { right:10px; bottom:0; }
+  .landing-footer { flex-wrap:wrap; padding-block:30px; }
+  .landing-footer>span { width:100%; order:3; }
+}
+
+/* Frosted-glass surfaces for the resort landing page */
+.landing-page {
+  background:
+    radial-gradient(circle at 82% 13%, #86d8c733 0, transparent 26%),
+    radial-gradient(circle at 10% 47%, #f1b18a24 0, transparent 30%),
+    #f7fbf9;
+}
+.landing-header {
+  background:rgba(247,251,249,.76);
+  border-bottom:1px solid #ffffffb8;
+  box-shadow:0 8px 26px #174c5310;
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+}
+.hero-copy {
+  padding:clamp(25px,3.2vw,42px);
+  border:1px solid #ffffffb8;
+  border-radius:28px;
+  background:linear-gradient(135deg,#ffffffe0,#ffffff87);
+  box-shadow:0 22px 62px #174c531c,inset 0 1px #ffffffd9;
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+}
+.hero-art {
+  border:1px solid #ffffffa8;
+  box-shadow:0 28px 76px #164c4b26;
+}
+.planning-section {
+  background:linear-gradient(125deg,#dff3eaad,#d9f1edbb 56%,#edf5e0bd);
+  border-color:#ffffffad;
+}
+.planning-steps { display:grid; gap:13px; }
+.planning-steps article {
+  padding:22px;
+  border:1px solid #ffffffc4;
+  border-radius:17px;
+  background:linear-gradient(135deg,#ffffffb8,#ffffff72);
+  box-shadow:0 12px 30px #245e5712,inset 0 1px #ffffffd9;
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.planning-steps article:first-child { padding-top:22px; }
+.planning-steps article:hover {
+  padding-left:22px;
+  border-color:#ffffffed;
+  box-shadow:0 16px 36px #245e571b,inset 0 1px #ffffffed;
+  transform:translateY(-2px);
+}
+.landing-page .accordion-item {
+  margin-bottom:12px;
+  overflow:hidden;
+  border:1px solid #ffffffc9;
+  border-radius:16px;
+  background:#ffffff75;
+  box-shadow:0 10px 24px #245e570d;
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+}
+.landing-page .accordion-button { padding-inline:20px; }
+.landing-page .accordion-body { padding-inline:20px; }
+.closing-section {
+  border:1px solid #ffffffc9;
+  background:linear-gradient(120deg,#ffffffa8,#dff3e9b8 58%,#f8e9d8b8);
+  box-shadow:0 18px 48px #245e5714,inset 0 1px #ffffffdc;
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+}
+@media (max-width:1100px) {
+  .hero-copy { padding:27px; }
+}
+@media (max-width:767px) {
+  .hero-copy { padding:24px; border-radius:23px; }
+  .planning-steps article { padding:20px; }
+  .planning-steps article:first-child { padding-top:20px; }
+  .planning-steps article:hover { padding-left:20px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .planning-steps article { transition:none; }
+}
+
+html[data-theme="dark"] .landing-page {
+  background:
+    radial-gradient(circle at 82% 13%,#1c81764d 0,transparent 28%),
+    radial-gradient(circle at 10% 47%,#8d574033 0,transparent 31%),
+    #101d22;
+  color:#e0ece9;
+}
+html[data-theme="dark"] .landing-header {
+  background:#10252bd9;
+  border-color:#ffffff20;
+  box-shadow:0 8px 26px #0003;
+}
+html[data-theme="dark"] .landing-brand,html[data-theme="dark"] .landing-brand:hover{color:#e5f3ef}
+html[data-theme="dark"] .landing-brand small{color:#9fc6bb}
+html[data-theme="dark"] .landing-header .nav-link,html[data-theme="dark"] .landing-header .sign-in-link{color:#c3d7d2}
+html[data-theme="dark"] .landing-header .nav-link:hover,html[data-theme="dark"] .landing-header .sign-in-link:hover{color:#8de3d3}
+html[data-theme="dark"] .landing-header .navbar-toggler{border-color:#426169;color:#b8e3da}
+html[data-theme="dark"] .hero-copy {
+  border-color:#ffffff2e;
+  background:linear-gradient(135deg,#142c32e8,#142b31bf);
+  box-shadow:0 22px 62px #0004,inset 0 1px #ffffff20;
+}
+html[data-theme="dark"] .hero-copy h1{color:#e9f4f1}
+html[data-theme="dark"] .hero-copy h1 em{color:#64d7c4}
+html[data-theme="dark"] .hero-copy>p,html[data-theme="dark"] .hero-detail{color:#b0c5c1}
+html[data-theme="dark"] .landing-kicker{color:#8bd8c9}
+html[data-theme="dark"] .hero-detail strong{color:#d8e9e4}
+html[data-theme="dark"] .hero-divider{border-color:#476064}
+html[data-theme="dark"] .hero-art{border-color:#ffffff2e;box-shadow:0 28px 76px #0006}
+html[data-theme="dark"] .planning-section {
+  background:linear-gradient(125deg,#142e30e8,#173638e8 56%,#29352de8);
+  border-color:#ffffff20;
+}
+html[data-theme="dark"] .planning-intro h2,html[data-theme="dark"] .section-heading h2,html[data-theme="dark"] .closing-section h2{color:#e1eeeb}
+html[data-theme="dark"] .planning-intro p,html[data-theme="dark"] .planning-steps article p,html[data-theme="dark"] .section-heading p{color:#a7bfba}
+html[data-theme="dark"] .planning-steps article {
+  border-color:#ffffff29;
+  background:linear-gradient(135deg,#1b353bd9,#173037bf);
+  box-shadow:0 12px 30px #0003,inset 0 1px #ffffff1a;
+}
+html[data-theme="dark"] .planning-steps article:hover{border-color:#ffffff42;box-shadow:0 16px 36px #0005,inset 0 1px #ffffff24}
+html[data-theme="dark"] .planning-steps article h3{color:#e0eeea}
+html[data-theme="dark"] .planning-steps article>span,html[data-theme="dark"] .planning-steps article>i{color:#74d5c3}
+html[data-theme="dark"] .landing-page .accordion-item {
+  border-color:#ffffff2a;
+  background:#172a30bd;
+  box-shadow:0 10px 24px #0003;
+}
+html[data-theme="dark"] .landing-page .accordion-button,html[data-theme="dark"] .landing-page .accordion-button:not(.collapsed){color:#c7e5df}
+html[data-theme="dark"] .landing-page .accordion-button:hover{color:#83e0d0}
+html[data-theme="dark"] .landing-page .accordion-button::after{filter:brightness(0) invert(1);opacity:.75}
+html[data-theme="dark"] .landing-page .accordion-body{color:#a8c0bb}
+html[data-theme="dark"] .quiet-link{color:#7fd9c9}
+html[data-theme="dark"] .quiet-link:hover{color:#ffb48e}
+html[data-theme="dark"] .closing-section {
+  border-color:#ffffff2b;
+  background:linear-gradient(120deg,#1a3036d9,#183b39d9 58%,#46352ed9);
+  box-shadow:0 18px 48px #0004,inset 0 1px #ffffff20;
+}
+html[data-theme="dark"] .closing-section p{color:#adc3be}
+html[data-theme="dark"] .closing-water{color:#2e6c63}
+html[data-theme="dark"] .closing-section:hover .closing-water{color:#458f80}
+html[data-theme="dark"] .landing-footer>span,html[data-theme="dark"] .landing-footer>a:last-child{color:#9eb8b2}
+html[data-theme="dark"] .landing-footer>a:last-child:hover{color:#ffb48e}
+
+/* Brighter coastal accents to match the guest workspace */
+.landing-page{background:#f7fbf9;color:#20454a}
+.landing-header{background:#f7fbf9ee;border-color:#dbeae7;backdrop-filter:blur(12px)}
+.landing-brand,.landing-brand:hover{color:#174c53}
+.landing-brand small{color:#54877d}
+.landing-header .nav-link{transition:color .18s ease}
+.landing-header .nav-link:hover,.landing-header .sign-in-link:hover{color:#078b80}
+.landing-page .btn-primary{--bs-btn-bg:#078b80;--bs-btn-border-color:#078b80;--bs-btn-hover-bg:#086c70;--bs-btn-hover-border-color:#086c70;--bs-btn-active-bg:#07575f;--bs-btn-active-border-color:#07575f}
+.landing-page .btn{transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease}
+.landing-page .btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px #087e7826}
+.landing-page .btn:active{transform:translateY(0)}
+.landing-kicker{color:#16877e}
+.hero-copy>.landing-kicker>span{background:#e18b61;box-shadow:0 0 0 5px #e18b6121}
+.hero-copy h1 em{color:#0a9183}
+.hero-copy>p{color:#687f7c}
+.hero-art{box-shadow:0 24px 70px #164c4b20}
+.hero-art::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#087e7808,#e7945a16);pointer-events:none}
+.hero-detail>i{color:#118b80}
+.hero-divider{border-color:#cce2dc}
+.planning-section{background:linear-gradient(120deg,#e8f4e9 0%,#e0f3ee 58%,#eaf5e2 100%);border-color:#d5e9dd}
+.planning-steps article{border-color:#d1e4d8;transition:padding .18s ease,color .18s ease}
+.planning-steps article:hover{padding-left:8px}
+.planning-steps article>span,.planning-steps article>i{color:#168b7e;transition:color .18s ease,transform .18s ease}
+.planning-steps article:hover>i{color:#df895f;transform:translateX(3px)}
+.planning-intro p,.planning-steps article p{color:#657f73}
+.quiet-link{color:#087b73;cursor:pointer;transition:color .18s ease}
+.quiet-link:hover{color:#d27850}
+.landing-page .accordion-item{border-color:#d8e8df}
+.landing-page .accordion-button{color:#17696a;transition:color .18s ease}
+.landing-page .accordion-button:hover{color:#078b80}
+.landing-page .accordion-button:not(.collapsed){color:#087e78}
+.landing-page .accordion-button::after{filter:hue-rotate(95deg) saturate(.8)}
+.closing-section{background:linear-gradient(115deg,#ddf3e7,#dff3ef 65%,#f8e9d8);border-color:#cfe7dc}
+.closing-section p{color:#657f73}
+.closing-water{color:#b8e3d4;transition:transform .3s ease,color .3s ease}
+.closing-section:hover .closing-water{color:#9ed8ca;transform:rotate(-8deg) translateY(-4px)}
+.landing-footer .brand small,.landing-footer>span,.landing-footer>a:last-child{color:#62867e}
+.landing-footer>a:last-child:hover{color:#df8058}
+.landing-page :focus-visible{outline:3px solid #e89567;outline-offset:4px}
+@media(prefers-reduced-motion:reduce){.planning-steps article,.planning-steps article>i,.closing-water{transition:none}}
+.resort-gallery-section{padding-block:76px}
+.resort-photo-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.resort-photo-card{display:flex;flex-direction:column;width:100%;min-width:0;margin:0;overflow:hidden;border:1px solid #ffffffc9;border-radius:17px;background:#fff;box-shadow:0 12px 30px #245e5714}
+.resort-photo-card img{display:block;width:100%;height:260px;object-fit:cover;object-position:center;transition:transform .28s ease}
+.resort-photo-card:hover img{transform:scale(1.025)}
+.resort-photo-card figcaption{flex:1;padding:12px 15px;color:#52746b;font-size:12px;font-weight:600}
+html[data-theme="dark"] .resort-photo-card{border-color:#ffffff2e;background:#142c32;box-shadow:0 12px 30px #0004}
+html[data-theme="dark"] .resort-photo-card figcaption{color:#c3d7d2}
+@media(max-width:767px){.resort-gallery-section{padding-block:48px}.resort-photo-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.resort-photo-card{border-radius:14px}.resort-photo-card img{height:210px}.resort-photo-card figcaption{padding:10px 11px;font-size:11px}}
+@media(max-width:480px){.resort-photo-gallery{grid-template-columns:1fr;gap:13px}.resort-photo-card img{height:250px}.resort-photo-card figcaption{padding:11px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){.resort-photo-card img{transition:none}}
+
+/* Public landing page presentation. Existing content and controls are shared. */
+.landing-page {
+  --landing-edge: #a8d4c8;
+  --landing-glass: #ffffffe3;
+  --landing-shadow: 0 18px 48px #164c4b16;
+  --landing-muted: #496b64;
+  --landing-gutter: clamp(18px, 4vw, 64px);
+  --landing-section-space: clamp(48px, 7vw, 104px);
+  background: radial-gradient(ellipse at 84% 9%, #86d8c744, transparent 30%),
+              radial-gradient(ellipse at 8% 54%, #f1b18a24, transparent 33%), #f7fbf9;
+}
+html[data-theme="dark"] .landing-page {
+  --landing-edge: #426d70;
+  --landing-glass: #142f35eb;
+  --landing-shadow: 0 18px 48px #041a2255;
+  --landing-muted: #b3ccc6;
+  background: radial-gradient(ellipse at 81% 8%, #176059aa, transparent 35%),
+              radial-gradient(ellipse at 9% 62%, #68514450, transparent 36%), #10262d;
+}
+.landing-page .landing-container { width: min(1320px, calc(100% - 2 * var(--landing-gutter))); }
+.landing-page .landing-header {
+  border-color: var(--landing-edge);
+  background: var(--landing-glass);
+  box-shadow: 0 8px 28px #174c5317;
+}
+.landing-page .landing-header .navbar { min-height: 82px; padding-block: 12px; }
+.landing-page .landing-header .nav-link {
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: color .2s ease, background-color .2s ease;
+}
+.landing-page .landing-header .nav-link:hover { background: #16877e16; }
+.landing-page .landing-brand img { width: clamp(150px, 17vw, 210px); }
+.landing-page .btn {
+  border-radius: 11px;
+  padding: 12px 18px;
+  font-size: 14px;
+  font-weight: 650;
+}
+.landing-page .btn-primary {
+  background-image: linear-gradient(180deg, #ffffff12, #075e6833);
+  box-shadow: inset 0 1px #ffffff50, 0 5px 16px #087e7824;
+}
+.landing-page .quiet-link { font-size: 14px; }
+.landing-page .hero-section {
+  grid-template-columns: minmax(0, .87fr) minmax(0, 1.13fr);
+  gap: 0;
+  min-height: 0;
+  padding-block: clamp(38px, 6vw, 90px);
+}
+.landing-page .hero-copy {
+  margin-inline-end: -36px;
+  padding: clamp(26px, 4.05vw, 62px);
+  background: radial-gradient(ellipse at 100% 0%, #66c5b424, transparent 55%), var(--landing-glass);
+  border-color: var(--landing-edge);
+  border-radius: 26px;
+  box-shadow: inset 0 1px #c0f1e74d, var(--landing-shadow);
+}
+.landing-page .hero-copy h1 {
+  font-size: clamp(45px, 6.05vw, 96px);
+  line-height: .99;
+  letter-spacing: -.055em;
+  margin: 24px 0 20px;
+}
+.landing-page .hero-copy > p,
+.landing-page .section-heading p,
+.landing-page .planning-intro p,
+.landing-page .planning-steps article p,
+.landing-page .closing-section p {
+  color: var(--landing-muted);
+  font-size: clamp(14px, 1.15vw, 16px);
+  line-height: 1.65;
+}
+.landing-page .hero-copy > p { max-width: 46ch; }
+.landing-page .hero-actions { margin-block: 25px 27px; gap: 14px 21px; flex-wrap: wrap; }
+.landing-page .hero-detail { font-size: 11px; gap: 8px; }
+.landing-page .hero-art {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  min-height: clamp(460px, 49vw, 680px);
+  margin: 0;
+  border: 1px solid var(--landing-edge);
+  border-radius: 32px;
+  pointer-events: auto;
+}
+.landing-page .hero-art::after {
+  inset: 12px;
+  border: 1px solid #d8f4eaa6;
+  border-radius: 22px;
+  background: none;
+  box-shadow: none;
+}
+.landing-page .landing-kicker { font-size: 11px; letter-spacing: .17em; }
+.landing-page :is(.resort-gallery-section, .planning-section, .questions-section) { padding-block: var(--landing-section-space); }
+.landing-page .hero-section + .resort-gallery-section { padding-top: clamp(20px, 3vw, 42px); }
+.landing-page .section-heading { margin-bottom: clamp(20px, 3vw, 34px); }
+.landing-page :is(.section-heading h2, .planning-intro h2, .closing-section h2) {
+  font-size: clamp(33px, 4.35vw, 58px);
+  line-height: 1.06;
+  letter-spacing: -.045em;
+}
+.landing-page .section-heading p { max-width: 36ch; }
+.landing-page .resort-photo-gallery { gap: clamp(12px, 2vw, 24px); }
+.landing-page .resort-photo-card {
+  border-color: var(--landing-edge);
+  border-radius: 19px;
+  background: var(--landing-glass);
+  box-shadow: var(--landing-shadow);
+  transition: border-color .25s ease, box-shadow .25s ease;
+}
+.landing-page .resort-photo-card img {
+  height: auto;
+  aspect-ratio: 4 / 3;
+  clip-path: inset(0);
+  transition: transform .45s ease, clip-path .45s ease;
+}
+.landing-page .resort-photo-card figcaption {
+  position: relative;
+  padding: 15px 18px;
+  background: var(--landing-glass);
+  border-top: 1px solid var(--landing-edge);
+  font-size: 14px;
+}
+.landing-page .planning-section {
+  position: relative;
+  isolation: isolate;
+  border-color: var(--landing-edge);
+}
+.landing-page .planning-section::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 8% auto auto 2%;
+  width: min(30vw, 320px);
+  aspect-ratio: 1;
+  opacity: .09;
+  background: #16877e;
+  mask: url('../img/palm-coast-icon.svg') center / contain no-repeat;
+  pointer-events: none;
+}
+.landing-page .planning-layout { gap: clamp(28px, 6vw, 85px); align-items: center; }
+.landing-page .planning-steps article,
+.landing-page .accordion-item {
+  border: 1px solid var(--landing-edge);
+  background: var(--landing-glass);
+  box-shadow: var(--landing-shadow);
+  border-radius: 15px;
+}
+.landing-page .planning-steps article { padding: 21px; }
+.landing-page .planning-steps article:first-child,
+.landing-page .planning-steps article:hover { padding: 21px; }
+.landing-page .planning-steps article > span {
+  display: grid;
+  place-items: center;
+  flex: 0 0 48px;
+  height: 48px;
+  border: 1px solid var(--landing-edge);
+  border-radius: 12px;
+  background: #16877e10;
+  font-size: 23px;
+}
+.landing-page .planning-steps article h3 { font-size: 17px; margin-bottom: 6px; }
+.landing-page .accordion-item { overflow: hidden; }
+.landing-page .accordion-item + .accordion-item { margin-top: 10px; }
+.landing-page .accordion-button { font-size: 15px; font-weight: 650; padding: 16px 20px; line-height: 1.4; }
+.landing-page .accordion-button:not(.collapsed) { background: #16877e0e; }
+.landing-page .accordion-button:focus-visible { outline-offset: -4px; }
+.landing-page .accordion-body { font-size: 14px; line-height: 1.7; padding: 12px 20px 18px; }
+.landing-page .closing-section {
+  isolation: isolate;
+  padding: clamp(25px, 5vw, 57px);
+  border-radius: 23px;
+  border-color: var(--landing-edge);
+  box-shadow: var(--landing-shadow);
+}
+.landing-page .closing-section::after {
+  content: "";
+  position: absolute;
+  inset: -28% 10% auto auto;
+  width: min(38vw, 330px);
+  aspect-ratio: 1;
+  background: #16877e;
+  opacity: .18;
+  mask: url('../img/palm-coast-icon.svg') center / contain no-repeat;
+  transform: rotate(-12deg);
+  pointer-events: none;
+}
+.landing-page .landing-footer {
+  margin-top: clamp(27px, 5vw, 64px);
+  border-top: 1px solid var(--landing-edge);
+  padding-block: clamp(22px, 3vw, 40px);
+}
+.landing-page .landing-footer :is(span, a:last-child) { font-size: 13px; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .landing-page .hero-photo { transition: transform .7s ease; }
+  .landing-page .hero-art:hover .hero-photo { transform: scale(1.035); }
+  .landing-page .resort-photo-card:hover img { transform: scale(1.04); clip-path: inset(1.93%); }
+  .landing-page .resort-photo-card:hover { border-color: #54a99b; box-shadow: 0 16px 32px #174c532b; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .landing-page .hero-art { animation: landing-arrive .52s ease-out both; }
+  .landing-page .hero-copy { animation: landing-arrive .52s .08s ease-out both; }
+}
+@media (max-width: 991px) {
+  .landing-page .hero-copy { margin-inline-end: -22px; }
+  .landing-page .hero-art { min-height: 485px; }
+  .landing-page .landing-header .nav-link { font-size: 12px; }
+  .landing-page .landing-header .btn { font-size: 12px; padding-inline: 10px; }
+  .landing-page .landing-header .navbar-nav { gap: 9px !important; }
+}
+@media (max-width: 767px) {
+  .landing-page .landing-header .navbar { min-height: 68px; }
+  .landing-page .hero-section { grid-template-columns: minmax(0, 1fr); gap: 14px; padding-top: 22px; }
+  .landing-page .hero-copy { margin: 0; padding: clamp(20px, 5vw, 36px); border-radius: 20px; }
+  .landing-page .hero-copy h1 { font-size: clamp(43px, 9vw, 69px); }
+  .landing-page .hero-art { aspect-ratio: 4 / 3; min-height: 0; border-radius: 22px; }
+  .landing-page .section-heading p { max-width: none; }
+  .landing-page .planning-steps article,
+  .landing-page .planning-steps article:first-child,
+  .landing-page .planning-steps article:hover { padding: 16px; }
+}
+@media (max-width: 375px) {
+  .landing-page .hero-detail { flex-wrap: wrap; }
+  .landing-page .hero-divider { display: none; }
+  .landing-page .landing-brand img { width: 135px; }
+}
+@keyframes landing-arrive {
+  from { opacity: .72; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .landing-page :is(.section-heading, .resort-photo-card, .planning-intro, .planning-steps article, .closing-section) {
+      animation: landing-arrive linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
+    .landing-page .planning-steps article:nth-child(2) { animation-range: entry 10% entry 90%; }
+    .landing-page .planning-steps article:nth-child(3) { animation-range: entry 18% entry 100%; }
+    .landing-page :is(.planning-intro, .closing-section):focus-within { animation: none; }
+  }
+}
+
+/* Full-bleed resort photography and editorial section layouts. */
+.landing-page {
+  --landing-night: #092c32;
+  --landing-mint: #b7e8da;
+  --landing-on-image: #f4faf5;
+}
+.landing-page .landing-header {
+  position: fixed;
+  z-index: 1030;
+  inset: 0 0 auto;
+  background: linear-gradient(#06252bd4, #06252b24);
+  border-color: #e3f9ee34;
+  box-shadow: none;
+  backdrop-filter: none;
+  transition: background-color .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+.landing-page .landing-header.landing-header-solid,
+.landing-page .landing-header:has(.navbar-collapse:is(.show, .collapsing)) {
+  background: #0b3036f5;
+  border-color: #8accbd4d;
+  box-shadow: 0 8px 28px #041a2235;
+  backdrop-filter: blur(12px);
+}
+.landing-page .landing-header :is(.nav-link, .quiet-link, .navbar-toggler, .theme-toggle) { color: var(--landing-on-image); }
+.landing-page .landing-header :is(.nav-link, .quiet-link):hover { color: var(--landing-mint); }
+.landing-page .landing-header :is(.navbar-toggler, .theme-toggle) {
+  min-width: 44px;
+  min-height: 44px;
+  background: #092c3280;
+  border-color: #b7e8da60;
+}
+.landing-page section[id] { scroll-margin-top: 100px; }
+.landing-page .hero-section {
+  width: 100%;
+  min-height: clamp(620px, 88svh, 980px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: end;
+  padding: clamp(110px, 15vh, 170px) max(var(--landing-gutter), calc((100% - 1320px) / 2)) clamp(55px, 10vh, 112px);
+  overflow: hidden;
+  color: var(--landing-on-image);
+  background: var(--landing-night);
+}
+.landing-page .hero-section .hero-art {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  margin: 0;
+  aspect-ratio: auto;
+  pointer-events: none;
+  animation: none;
+}
+.landing-page .hero-photo { object-position: center 57%; }
+.landing-page .hero-section .hero-art::after {
+  inset: 0;
+  border: 0;
+  border-radius: 0;
+  background: linear-gradient(90deg, #05242be8, #092c3278 48%, transparent 85%),
+              linear-gradient(0deg, #092c3266, transparent 48%);
+}
+.landing-page .hero-section .hero-copy {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  max-width: 680px;
+}
+.landing-page .hero-copy h1 { color: var(--landing-on-image); font-size: clamp(56px, 7.7vw, 116px); text-shadow: 0 3px 24px #051e29a0; }
+.landing-page .hero-copy h1 em,
+.landing-page .hero-copy .landing-kicker,
+.landing-page .hero-copy .quiet-link,
+.landing-page .hero-detail > i { color: var(--landing-mint); }
+.landing-page .hero-copy > p { color: var(--landing-on-image); font-size: clamp(15px, 1.35vw, 19px); max-width: 47ch; }
+.landing-page .hero-detail,
+.landing-page .hero-detail strong { color: #edf7f1; }
+.landing-page .hero-divider { border-color: #d9f2e881; }
+.landing-page .hero-actions .btn { min-height: 48px; display: inline-flex; align-items: center; }
+.landing-page .hero-actions .quiet-link { padding-block: 12px; }
+
+.landing-page .resort-photo-card {
+  position: relative;
+  border-radius: 12px;
+  border: 0;
+  background: var(--landing-night);
+}
+.landing-page .resort-photo-card img {
+  aspect-ratio: 5 / 4;
+  clip-path: none;
+  width: 100%;
+}
+.landing-page .resort-photo-card figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  border: 0;
+  color: #fff;
+  padding: 36px 17px 15px;
+  background: linear-gradient(transparent, #06252bd9);
+  pointer-events: none;
+}
+.landing-gallery-pagination { display: none; }
+.landing-page .planning-section { background: #16877e0a; }
+.landing-page .planning-layout { align-items: start; }
+.landing-page .planning-steps { gap: 0; border-top: 1px solid var(--landing-edge); }
+.landing-page .planning-steps article,
+.landing-page .planning-steps article:first-child,
+.landing-page .planning-steps article:hover {
+  border: 0;
+  border-bottom: 1px solid var(--landing-edge);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  padding: 23px 0;
+  transform: none;
+}
+.landing-page .planning-steps article > span { border: 0; background: none; justify-content: start; }
+.landing-page .accordion-item {
+  border: 0;
+  border-bottom: 1px solid var(--landing-edge);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.landing-page .accordion-item:first-child { border-top: 1px solid var(--landing-edge); }
+.landing-page .accordion-item + .accordion-item { margin-top: 0; }
+.landing-page .accordion-button,
+.landing-page .accordion-button:not(.collapsed) { background: none; padding: 21px 4px; }
+.landing-page .accordion-body { padding: 0 26px 21px 4px; }
+.landing-page .closing-section {
+  color: var(--landing-on-image);
+  background: radial-gradient(ellipse at 83% 120%, #37776c, transparent 58%), linear-gradient(115deg,#092c32,#174c53);
+  border-color: #44867f;
+  box-shadow: none;
+}
+.landing-page .closing-section :is(h2, p) { color: var(--landing-on-image); }
+.landing-page .closing-section .landing-kicker { color: var(--landing-mint); }
+.landing-page .landing-footer { align-items: center; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .landing-page .resort-photo-card:hover img { transform: scale(1.05); clip-path: none; }
+}
+@media (min-width: 992px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .landing-page .hero-photo {
+      animation: landing-photo-drift linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px 680px;
+    }
+    @keyframes landing-photo-drift {
+      from { transform: scale(1.025); }
+      to { transform: translateY(5%) scale(1.12); }
+    }
+  }
+}
+@media (max-width: 767px) {
+  .landing-page .landing-header .navbar { position: relative; gap: 8px; flex-wrap: nowrap; }
+  .landing-page .landing-header .navbar-collapse {
+    position: absolute;
+    inset: 100% 0 auto;
+    background: #0b3036;
+    border-radius: 0 0 12px 12px;
+  }
+  .landing-page .landing-header .navbar-nav { padding: 12px 16px 16px; }
+  .landing-page .landing-header .nav-link { padding: 10px 4px; }
+  .landing-page .landing-header-controls { gap: 6px; flex-shrink: 0; }
+  .landing-page .landing-brand img { width: clamp(126px, 44vw, 176px); }
+  .landing-page .hero-section {
+    min-height: 100svh;
+    padding: 105px var(--landing-gutter) max(30px, env(safe-area-inset-bottom));
+    gap: 0;
+  }
+  .landing-page .hero-section .hero-art::after {
+    background: linear-gradient(0deg, #06252b 1%, #082a32d9 32%, #082a3228 70%, #082a3240);
+  }
+  .landing-page .hero-photo { object-position: 54% center; }
+  .landing-page .hero-copy h1 { font-size: clamp(44px, 11vw, 78px); }
+  .landing-page .hero-actions { margin-block: 18px 20px; }
+  .landing-page .hero-detail { flex-wrap: wrap; }
+  .landing-page .resort-photo-gallery {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 100%;
+    gap: 12px;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: #16877e transparent;
+  }
+  .landing-page .resort-photo-card {
+    scroll-snap-align: start;
+    animation: none;
+    box-shadow: none;
+  }
+  .landing-gallery-pagination {
+    display: flex;
+    justify-content: center;
+    gap: 1px;
+    margin-top: 8px;
+  }
+  .landing-gallery-pagination button {
+    display: grid;
+    place-items: center;
+    width: clamp(32px, 12vw, 44px);
+    height: 44px;
+    border: 0;
+    background: none;
+  }
+  .landing-gallery-pagination button::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--landing-muted);
+    opacity: .55;
+  }
+  .landing-gallery-pagination button[aria-current="true"]::before { width: 17px; border-radius: 6px; opacity: 1; }
+  .landing-page .planning-steps article { gap: 10px; }
+  .landing-page .planning-steps article > span { flex-basis: 35px; }
+}
+
+/* Editorial resort composition */
+.landing-page {
+  --landing-editorial-space: clamp(56px, 9vw, 132px);
+}
+
+.landing-page .landing-header:not(.landing-header-solid):not(:has(.navbar-collapse:is(.show, .collapsing))) {
+  background: transparent;
+  border-color: transparent;
+}
+
+.landing-page .landing-header:not(.landing-header-solid):not(:has(.navbar-collapse:is(.show, .collapsing))) .navbar {
+  margin-top: clamp(9px, 2vh, 21px);
+  min-height: 66px;
+  padding: 9px clamp(11px, 1.6vw, 24px);
+  border: 1px solid #e3f9ee52;
+  border-radius: 15px;
+  background: #092c327b;
+  backdrop-filter: blur(9px);
+}
+
+.landing-page .hero-section {
+  min-height: 96svh;
+  padding-bottom: clamp(32px, 7svh, 85px);
+}
+
+.landing-page .hero-section .hero-art::after {
+  background:
+    linear-gradient(90deg, #092c32eb 0%, #092c329c 32%, #092c3230 57%, transparent 76%),
+    linear-gradient(0deg, #092c32a3, transparent 46%);
+}
+
+.landing-page .hero-section .hero-copy { max-width: min(780px, 100%); }
+.landing-page .hero-section::after {
+  content: "";
+  position: absolute;
+  inset: auto 2% -10% auto;
+  width: clamp(140px, 23vw, 350px);
+  aspect-ratio: 1;
+  background: var(--landing-mint);
+  opacity: .12;
+  mask: url('../img/palm-coast-icon.svg') center / contain no-repeat;
+  transform: rotate(-13deg);
+  pointer-events: none;
+}
+
+.landing-page .hero-copy h1 {
+  font-size: clamp(58px, 8.5vw, 132px);
+  line-height: .92;
+  letter-spacing: -.065em;
+  margin-block: 20px 17px;
+}
+
+.landing-page .hero-copy > p { max-width: 51ch; text-shadow: 0 1px 10px #092c32b0; }
+.landing-page .hero-copy .landing-kicker,
+.landing-page .hero-copy .quiet-link { text-shadow: 0 1px 9px #092c32bf; }
+.landing-page .hero-detail { padding-top: 13px; border-top: 1px solid #b7e8da60; width: fit-content; max-width: 100%; }
+.landing-page .hero-actions { margin-block: 19px 17px; }
+.landing-page .hero-actions .btn { padding-inline: clamp(16px, 2vw, 30px); }
+
+.landing-page .hero-section + .resort-gallery-section,
+.landing-page :is(.planning-section, .questions-section) {
+  padding-block: var(--landing-editorial-space);
+}
+
+.landing-page .resort-gallery-section .section-heading {
+  align-items: baseline;
+  padding-bottom: clamp(13px, 2vw, 26px);
+  border-bottom: 1px solid var(--landing-edge);
+}
+
+.landing-page .resort-photo-card {
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+.landing-page .resort-photo-card figcaption {
+  padding: 32px clamp(12px, 2vw, 24px) clamp(12px, 1.5vw, 18px);
+  background: linear-gradient(transparent, #092c32c4);
+}
+
+@media (min-width: 768px) {
+  .landing-page .resort-photo-gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(12px, 1.4vw, 22px);
+  }
+  .landing-page .resort-photo-card { height: clamp(190px, 24vw, 310px); }
+  .landing-page .resort-photo-card img { height: 100%; aspect-ratio: auto; }
+}
+
+@media (min-width: 1200px) {
+  .landing-page .resort-photo-gallery {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .landing-page .resort-photo-card { height: clamp(220px, 20vw, 300px); }
+  .landing-page .resort-photo-card figcaption { padding-inline: 13px; }
+}
+
+.landing-page .planning-section {
+  --landing-edge: #b7e8da55;
+  --landing-muted: #c4e0d8;
+  --landing-glass: #11373c;
+  background: radial-gradient(ellipse at 14% 105%, #23615d, transparent 53%), #092c32;
+  color: var(--landing-on-image);
+}
+.landing-page .planning-section :is(h2, h3) { color: var(--landing-on-image); }
+.landing-page .planning-section :is(.landing-kicker, .quiet-link, .planning-steps article > span, .planning-steps article > i) { color: var(--landing-mint); }
+.landing-page .planning-section :is(.planning-intro p, .planning-steps article p) { color: var(--landing-muted); }
+.landing-page .planning-section::before { background: var(--landing-mint); }
+.landing-page .planning-layout { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
+.landing-page .planning-intro h2 { font-size: clamp(36px, 4.7vw, 68px); }
+
+.landing-page .planning-steps {
+  position: relative;
+  border-top: 0;
+}
+
+.landing-page .planning-steps::before {
+  content: "";
+  position: absolute;
+  inset: 12px auto 12px clamp(27px, 3.9vw, 49px);
+  width: 1px;
+  background: var(--landing-edge);
+  pointer-events: none;
+}
+
+.landing-page .planning-steps article,
+.landing-page .planning-steps article:first-child,
+.landing-page .planning-steps article:hover {
+  display: grid;
+  grid-template-columns: clamp(54px, 7.8vw, 98px) minmax(0, 1fr) auto;
+  align-items: start;
+  gap: clamp(12px, 2.4vw, 30px);
+  border-bottom: 0;
+  padding: clamp(10px, 1.8vw, 23px) 0;
+}
+
+.landing-page .planning-steps article > span {
+  height: auto;
+  padding-block: 4px;
+  background: var(--landing-glass);
+  justify-content: center;
+  font-size: clamp(29px, 4.5vw, 62px);
+}
+
+.landing-page .planning-steps article h3 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(19px, 2.25vw, 30px);
+}
+
+.landing-page .planning-steps article > i { padding-left: 0; }
+.landing-page .questions-section { max-width: 1320px; }
+.landing-page .accordion-button { font-size: clamp(15px, 1.35vw, 18px); padding-block: 23px; }
+.landing-page .accordion-body { color: var(--landing-muted); }
+
+.landing-page .closing-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: clamp(20px, 4vw, 55px);
+  padding: clamp(32px, 7vw, 95px) clamp(22px, 6vw, 87px);
+  border: 0;
+  border-radius: 0;
+  background: radial-gradient(ellipse at 90% 110%, #37776c, transparent 57%), #092c32;
+}
+
+.landing-page .closing-section h2 { font-size: clamp(38px, 6.3vw, 86px); max-width: 15ch; }
+.landing-page .closing-section::after { width: min(57vw, 560px); inset: auto 4% -42% auto; opacity: .25; }
+.landing-page .closing-water { opacity: .44; }
+.landing-page .landing-footer { gap: clamp(18px, 3vw, 40px); }
+
+@media (min-width: 992px) {
+  .landing-page .questions-section {
+    display: grid;
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+    gap: clamp(28px, 7vw, 96px);
+    align-items: start;
+  }
+  .landing-page .questions-section .section-heading { display: block; margin: 0; }
+  .landing-page .questions-section .section-heading p { margin-top: 18px; }
+}
+
+@media (max-width: 767px) {
+  .landing-page .hero-section { min-height: 100svh; padding-bottom: max(25px, env(safe-area-inset-bottom)); }
+  .landing-page .hero-section .hero-art::after {
+    background: linear-gradient(0deg, #092c32f2 2%, #092c329e 26%, #092c3229 62%, transparent 81%);
+  }
+  .landing-page .hero-photo { object-position: 52% center; }
+  .landing-page .hero-copy h1 { font-size: clamp(48px, 12.2vw, 78px); }
+  .landing-page .hero-section::after { display: none; }
+  .landing-page .hero-actions { display: grid; gap: 4px; justify-items: start; }
+  .landing-page .hero-actions .btn { width: 100%; justify-content: center; }
+  .landing-page .landing-header .navbar-nav .btn { width: 100%; min-height: 44px; }
+  .landing-page .hero-detail { row-gap: 5px; }
+  .landing-page .resort-photo-gallery { grid-auto-columns: 100%; }
+  .landing-page .resort-photo-card img { aspect-ratio: 6 / 5; }
+  .landing-page .planning-layout, .landing-page .closing-section { grid-template-columns: minmax(0, 1fr); }
+  .landing-page .planning-steps::before { inset-inline-start: 27px; }
+  .landing-page .closing-section .btn { width: 100%; margin-top: 0; min-height: 44px; }
+  .landing-page .closing-section::after { inset: auto -10% -10% auto; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .landing-page .hero-section .hero-copy { animation: none; }
+  .landing-page .hero-copy > * { animation: landing-editorial-reveal .7s cubic-bezier(.2,.7,.2,1) both; }
+  .landing-page .hero-copy h1 { animation-delay: .07s; }
+  .landing-page .hero-copy > p { animation-delay: .13s; }
+  .landing-page .hero-actions { animation-delay: .18s; }
+  .landing-page .hero-detail { animation-delay: .23s; }
+  @keyframes landing-editorial-reveal {
+    from { opacity: 0; transform: translateY(17px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .landing-page .resort-photo-card:hover { box-shadow: none; }
+}

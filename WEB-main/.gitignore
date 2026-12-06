@@ -1,0 +1,10 @@
+/config/local.php
+/storage/*
+!/storage/.htaccess
+!/storage/.gitkeep
+/dist/
+/vendor/*
+!/vendor/.htaccess
+/tests/runtime/
+/tools/__pycache__/
+/iot/config.h

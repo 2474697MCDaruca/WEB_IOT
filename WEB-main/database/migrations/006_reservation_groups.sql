@@ -1,0 +1,7 @@
+CREATE TABLE IF NOT EXISTS reservation_groups (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    reference VARCHAR(30) NOT NULL UNIQUE,
+    created_by INT NOT NULL,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY(created_by) REFERENCES users(id)
+) ENGINE=InnoDB;
