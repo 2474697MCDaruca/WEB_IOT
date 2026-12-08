@@ -23,19 +23,23 @@ function facilityPhoto(facility,size='preview'){
  return `<button type="button" class="facility-photo-trigger facility-photo-trigger-${size}" data-photo-id="${E(facility.id)}" data-photo-src="${E(facility.image_path)}" data-photo-alt="${E(alt)}"${detailData} aria-label="${E(opensDetails?`View ${facility.name} details`:`Enlarge ${alt}`)}" aria-haspopup="dialog" title="${opensDetails?'View room details':'View larger photo'}"><img class="facility-photo facility-photo-${size}" src="${E(facility.image_path)}" alt="${E(alt)}" loading="lazy" decoding="async"></button>`;
 }
 function facilityDetails(description){
- const groups=[{title:'Room Inclusions',items:[]},{title:'Details',items:[]}],other=[];
+ const groups=[{title:'Room Inclusions',items:[]},{title:'Details',items:[]},{title:'Entrance Fee',items:[]}],other=[];
  let section=-1,highlight='';
  for(const item of String(description||'').split(/\r?\n/).map(line=>line.trim()).filter(Boolean)){
   if(/^room inclusions\s*:?$/i.test(item)){section=0;continue;}
   if(/^details\s*:?$/i.test(item)){section=1;continue;}
-  if(/^highlight\s*:?$/i.test(item)){section=2;continue;}
-  if(section===0||section===1)groups[section].items.push(item);
-  else if(section===2)highlight=highlight?`${highlight} ${item}`:item;
+  if(/^entrance fee\s*:?$/i.test(item)){section=2;continue;}
+  if(/^highlight\s*:?$/i.test(item)){section=3;continue;}
+  if(section>=0&&section<=2)groups[section].items.push(item);
+  else if(section===3)highlight=highlight?`${highlight} ${item}`:item;
   else other.push(item);
  }
- const sections=groups.filter(group=>group.items.length).map(group=>`<section class="facility-details-section"><h3>${group.title}</h3><ul>${group.items.map(item=>`<li>${E(item)}</li>`).join('')}</ul></section>`);
+ const sections=groups.slice(0,2).filter(group=>group.items.length).map(group=>`<section class="facility-details-section"><h3>${group.title}</h3><ul>${group.items.map(item=>`<li>${E(item)}</li>`).join('')}</ul></section>`);
+ const feeRows=groups[2].items.map(item=>{const match=item.match(/^(Adult|Child) Entrance Fee\s*:\s*(?:₱\s*|PHP\s*)?([\d,]+(?:\.\d{1,2})?)$/i);return match?{label:`${match[1][0].toUpperCase()}${match[1].slice(1)} Entrance Fee`,amount:match[2]}:null;}).filter(Boolean);
+ const feeNote=groups[2].items.find(item=>/^entrance fees? apply/i.test(item));
+ const entranceCard=feeRows.length?`<section class="facility-entrance-fee"><h3>Entrance Fee</h3>${feeRows.map(row=>`<div class="facility-entrance-fee-row"><i class="bi bi-ticket-perforated" aria-hidden="true"></i><strong>${E(row.label)}</strong><b>₱ ${E(row.amount)}</b></div>`).join('')}${feeNote?`<p>${E(feeNote)}</p>`:''}</section>`:'';
  if(other.length)sections.unshift(`<section class="facility-details-section"><h3>Inclusions and details</h3><ul>${other.map(item=>`<li>${E(item)}</li>`).join('')}</ul></section>`);
- return `<div class="facility-details">${sections.join('')||'<p class="facility-details-empty">Inclusions and details have not been added yet.</p>'}${highlight?`<p class="facility-highlight">${E(highlight)}</p>`:''}</div>`;
+ return `<div class="facility-details">${sections.join('')}${entranceCard}${!sections.length&&!entranceCard?'<p class="facility-details-empty">Inclusions and details have not been added yet.</p>':''}${highlight?`<p class="facility-highlight">${E(highlight)}</p>`:''}</div>`;
 }
 function facilityDetailsButton(facility){
  return `<button type="button" class="btn btn-outline-secondary facility-details-button" data-facility-details="${facilityDetailsPayload(facility)}">View inclusions</button>`;

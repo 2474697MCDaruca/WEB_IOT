@@ -13,8 +13,11 @@ SET description=CONCAT_WS(CHAR(10),
     'Overnight Time: 10 AM Check-in | 9 AM Check-Out',
     'Details:',
     'Beach Front + Swimming Pool Access',
-    'Entrance fee applies; ask reception for current rates',
     'No Corkage Fee',
+    'Entrance Fee:',
+    'Adult Entrance Fee: 100',
+    'Child Entrance Fee: 50',
+    'Entrance fees apply separately from room rates.',
     'Highlight:',
     'Perfect for Family, Barkada & Team Outing!')
 WHERE name='Demo · Garden Cottage 01' AND type='cottage';
