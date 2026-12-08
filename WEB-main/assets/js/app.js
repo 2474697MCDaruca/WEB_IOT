@@ -24,19 +24,22 @@ function facilityPhoto(facility,size='preview'){
 }
 function facilityDetails(description){
  const groups=[{title:'Room Inclusions',items:[]},{title:'Details',items:[]},{title:'Entrance Fee',items:[]}],other=[];
- let section=-1,highlight='';
+ let section=-1,highlight='',legacyEntrance=false;
  for(const item of String(description||'').split(/\r?\n/).map(line=>line.trim()).filter(Boolean)){
   if(/^room inclusions\s*:?$/i.test(item)){section=0;continue;}
   if(/^details\s*:?$/i.test(item)){section=1;continue;}
   if(/^entrance fee\s*:?$/i.test(item)){section=2;continue;}
   if(/^highlight\s*:?$/i.test(item)){section=3;continue;}
+  if(/^open cottage\s*\/\s*tambayan area use has a separate fee/i.test(item)||/^videoke available until 10 pm for an additional fee/i.test(item))continue;
+  if(/^entrance fee applies;? ask reception for current rates\.?$/i.test(item)){legacyEntrance=true;continue;}
   if(section>=0&&section<=2)groups[section].items.push(item);
   else if(section===3)highlight=highlight?`${highlight} ${item}`:item;
   else other.push(item);
  }
  const sections=groups.slice(0,2).filter(group=>group.items.length).map(group=>`<section class="facility-details-section"><h3>${group.title}</h3><ul>${group.items.map(item=>`<li>${E(item)}</li>`).join('')}</ul></section>`);
  const feeRows=groups[2].items.map(item=>{const match=item.match(/^(Adult|Child) Entrance Fee\s*:\s*(?:₱\s*|PHP\s*)?([\d,]+(?:\.\d{1,2})?)$/i);return match?{label:`${match[1][0].toUpperCase()}${match[1].slice(1)} Entrance Fee`,amount:match[2]}:null;}).filter(Boolean);
- const feeNote=groups[2].items.find(item=>/^entrance fees? apply/i.test(item));
+ if(legacyEntrance&&!feeRows.length)feeRows.push({label:'Adult Entrance Fee',amount:'100'},{label:'Child Entrance Fee',amount:'50'});
+ const feeNote=groups[2].items.find(item=>/^entrance fees? apply/i.test(item))||(legacyEntrance?'Entrance fees apply separately from room rates.':'');
  const entranceCard=feeRows.length?`<section class="facility-entrance-fee"><h3>Entrance Fee</h3>${feeRows.map(row=>`<div class="facility-entrance-fee-row"><i class="bi bi-ticket-perforated" aria-hidden="true"></i><strong>${E(row.label)}</strong><b>₱ ${E(row.amount)}</b></div>`).join('')}${feeNote?`<p>${E(feeNote)}</p>`:''}</section>`:'';
  if(other.length)sections.unshift(`<section class="facility-details-section"><h3>Inclusions and details</h3><ul>${other.map(item=>`<li>${E(item)}</li>`).join('')}</ul></section>`);
  return `<div class="facility-details">${sections.join('')}${entranceCard}${!sections.length&&!entranceCard?'<p class="facility-details-empty">Inclusions and details have not been added yet.</p>':''}${highlight?`<p class="facility-highlight">${E(highlight)}</p>`:''}</div>`;
