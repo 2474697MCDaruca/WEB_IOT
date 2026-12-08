@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 final class CashPayments {
-    public const POLICY = 'The reservation fee (50% of the booking total) is non-refundable if you cancel your reservation. For a full payment, contact the resort about the remaining amount. Resort-initiated cancellations are handled separately by reception.';
+    public const POLICY = 'If you cancel, half of the payments recorded for your booking is refundable and half is retained. Reception must send and record the refund manually; it is not automatic. Resort-initiated cancellations are handled separately by reception.';
     public static function options(): array {
         $options=require dirname(__DIR__, 2).'/config/payment_options.php';
         foreach($options as &$option){

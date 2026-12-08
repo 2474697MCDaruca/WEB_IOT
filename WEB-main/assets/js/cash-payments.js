@@ -63,7 +63,7 @@ async function showCashSlip(id) {
  const options=r.payment_options||{},savedProvider=r.payment_provider||'cash';
  const totalCents=Math.round(Number(r.booking_total)*100),paidCents=Math.round(Number(r.paid)*100),balanceCents=totalCents-paidCents;
  const halfCents=Math.min(balanceCents,Math.max(0,Math.ceil(totalCents/2)-paidCents));
- const policy='The reservation fee (50% of the booking total) is non-refundable if you cancel your reservation. For full payments, contact the resort about the remaining amount. Resort-initiated cancellations are handled separately.';
+ const policy='If you cancel, half of the payments recorded for your booking is refundable and half is retained. Reception must send and record the refund manually; it is not automatic. Resort-initiated cancellations are handled separately.';
  const selectedAmount=()=>el.querySelector('#paymentPlan')?.value==='half'?halfCents/100:balanceCents/100;
  const providerName=savedProvider==='cash'?'Cash':(options[savedProvider]?.label||'E-payment');
    const message=pending?(r.has_payment_proof?'Payment receipt submitted. Reception will verify it and issue a system receipt after confirmation.':'Choose how to pay below. After sending the GCash payment, upload the successful transaction receipt.'):paid?'Payment verified and recorded. You can view or print your system receipt.':'This document is cancelled or voided and cannot be used to pay.';
@@ -90,9 +90,12 @@ async function showCashSlip(id) {
   el.querySelector('#savePaymentMethod').disabled=(electronic&&!option?.available)||selectedAmount()<=0;
     el.querySelector('#savePaymentMethod').textContent=electronic?(r.has_payment_proof?'Proof submitted':'Upload payment proof'):'Save payment method';
   el.querySelector('#paymentAmountPreview').textContent=money(selectedAmount());
-  if(electronic)el.querySelector('#paymentQr').innerHTML=option?.available?`<div class="alert alert-primary" role="status"><strong>Exact amount to enter in ${E(option.label)}: ${E(money(selectedAmount()))}</strong><div class="small mt-1">The QR is static, so enter this amount in the payment app after scanning.</div><button type="button" class="btn btn-sm btn-outline-primary mt-2" id="copyPaymentAmount" data-amount="${(selectedAmount()).toFixed(2)}">Copy exact amount</button></div>${option.account_name?`<p>Account: <strong>${E(option.account_name)}</strong></p>`:''}<img src="${E(option.qr_path)}" alt="${E(option.label)} payment QR" width="280" height="280"><a href="${E(option.qr_path)}" download class="btn btn-outline-secondary mt-2">Download QR</a>`:'<div class="alert alert-info">The resort has not added its QR for this option yet. Contact reception or choose Cash.</div>';
-  const copyAmount=el.querySelector('#copyPaymentAmount');
-  if(copyAmount)copyAmount.onclick=async()=>{try{await navigator.clipboard.writeText(copyAmount.dataset.amount);copyAmount.textContent='Amount copied';}catch{copyAmount.textContent=`Copy ${copyAmount.dataset.amount} manually`;}};
+  if(electronic){
+   const accountLabel='GCash number';
+   const accountDetails=option?.account_name?`<p>${accountLabel}: <strong>${E(option.account_name)}</strong></p>`:'';
+   const holderDetails=option?.account_holder?`<p>Account name: <strong>${E(option.account_holder)}</strong></p>`:'';
+   el.querySelector('#paymentQr').innerHTML=option?.available?`<div class="alert alert-primary" role="status"><strong>Exact amount to enter in ${E(option.label)}: ${E(money(selectedAmount()))}</strong><div class="small mt-1">The QR is static, so enter this amount in the payment app after scanning.</div></div>${accountDetails}${holderDetails}<div class="payment-qr-image"><img src="${E(option.qr_path)}" alt="${E(option.label)} payment QR" width="280" height="280"></div><div class="payment-qr-actions"><a href="${E(option.qr_path)}" download class="btn btn-outline-secondary mt-2">Download QR</a></div>`:'<div class="alert alert-info">The resort has not added its QR for this option yet. Contact reception or choose Cash.</div>';
+  }
  }
  if(pending){
   el.querySelector('#paymentPlan').onchange=renderChoice;

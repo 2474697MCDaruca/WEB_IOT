@@ -15,11 +15,11 @@ The sidebar lists only your authorized modules. On a phone, use the menu button 
 5. Open **Payment status** to see the verified amount paid, remaining balance and fully-paid status. **Payment slips** opens the current slip or receipt; pending e-payments count as paid only after reception verifies them.
 6. **My upcoming stay** shows confirmed check-in dates and room assignments. **Service requests** and **Help & support** send messages to the resort and show replies/status updates. Use **Announcements** for current updates and **Resort guidelines** for confirmed policies; ask reception about details that are not listed there.
 7. After check-out, use **My feedback** to rate and review the completed stay. One review is allowed per reservation.
-8. When you cancel, the 50% non-refundable fee is shown again. Admin and reception are notified; payment history is retained while reception reviews any refund manually. Use **My profile** for contact details and password settings.
+8. When you cancel, half of the payments recorded at cancellation is refundable and half is retained. Admin and reception are notified; reception sends and records the refund manually after review. Use **My profile** for contact details and password settings.
 
 ## Guest cancellation settlement (Admin and Reception)
 
-When a guest cancels, open the reservation details and review **Cancellation settlement**. Confirm retention when the recorded payment does not exceed the 50% fee, or record a refund after it has actually been sent. A refund reference and notes are saved separately from the original payment. The system does not transfer money or collect any remaining fee. Resort-initiated cancellations do not use the guest cancellation fee workflow. For a no-show, staff can close the booking as cancelled and enter **Guest no-show** as the reason; any paid amount still needs manual settlement review.
+When a guest cancels, reception/admin should open **Reservations**, select the eye/view action on that booking, then find **Cancellation settlement** in the details panel. The form suggests a refund of half the payments recorded at cancellation. Reception must send that amount first, then record the method, reference, and notes in the form. A refund record is saved separately from the original payment; the system does not transfer money. Resort-initiated cancellations do not use this guest cancellation settlement workflow. For a no-show, staff can close the booking as cancelled and enter **Guest no-show** as the reason; any paid amount still needs manual settlement review.
 
 ## Reception / reservation staff
 

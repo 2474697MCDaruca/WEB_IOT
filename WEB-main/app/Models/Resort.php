@@ -235,7 +235,7 @@ final class Resort {
             }
             if($status==='cancelled'&&$u['role']==='guest'){
                 $paidCents=money_cents($paid['paid']);
-                $feeCents=intdiv(money_cents($r['total'])+1,2);
+                $feeCents=intdiv($paidCents,2);
                 DB::run('INSERT INTO cancellation_settlements(reservation_id,paid_at_cancel,non_refundable_fee,status) VALUES(?,?,?,?)',[$id,decimal($paidCents),decimal($feeCents),$paidCents>0?'review_required':'no_payment']);
                 notify_team($r['reference'].' cancelled by the guest. '.($paidCents>0?'PHP '.decimal($paidCents).' recorded; cancellation settlement review required.':'No payment was recorded; no settlement is due.'));
             }elseif(in_array($status,['cancelled','rejected'])&&money_cents($paid['paid'])>0)notify_team($r['reference'].' closed with recorded payments. Review manual settlement.');
@@ -248,11 +248,12 @@ final class Resort {
     }
     public static function voidPayment(array $u,int $id,array $d): void {
         Auth::require($u,'payments.void');$reason=field($d,'reason',500);
-        DB::transaction(function()use($u,$id,$reason){$p=DB::one('SELECT reservation_id FROM payments WHERE id=?',[$id]);if(!$p)throw new HttpError('Payment not found.',404);DB::one('SELECT id FROM reservations WHERE id=? FOR UPDATE',[$p['reservation_id']]);$p=DB::one('SELECT * FROM payments WHERE id=? FOR UPDATE',[$id]);if($p['voided_at'])throw new HttpError('Already voided.',409);$settlement=DB::one('SELECT * FROM cancellation_settlements WHERE reservation_id=? FOR UPDATE',[$p['reservation_id']]);if($settlement&&($settlement['status']!=='review_required'||DB::one('SELECT id FROM cancellation_refunds WHERE reservation_id=? LIMIT 1',[$p['reservation_id']])))throw new HttpError('A settled cancellation payment cannot be voided. Contact an administrator to resolve it.',409);DB::run('UPDATE payments SET voided_at=NOW(),void_reason=?,voided_by=? WHERE id=?',[$reason,$u['id'],$id]);if($settlement){$paid=DB::one('SELECT COALESCE(SUM(amount),0) paid FROM payments WHERE reservation_id=? AND voided_at IS NULL',[$p['reservation_id']]);$cents=money_cents($paid['paid']);DB::run('UPDATE cancellation_settlements SET paid_at_cancel=?,retained_amount=0,status=?,processed_by=NULL,processed_at=NULL,notes=? WHERE reservation_id=?',[decimal($cents),$cents>0?'review_required':'no_payment','Payment #'.$id.' was voided; review the updated payment total.',$p['reservation_id']]);}audit('void','payments',$id,$reason);notify_team('Payment #'.$id.' voided. Review the reservation balance.');});
+        DB::transaction(function()use($u,$id,$reason){$p=DB::one('SELECT reservation_id FROM payments WHERE id=?',[$id]);if(!$p)throw new HttpError('Payment not found.',404);DB::one('SELECT id FROM reservations WHERE id=? FOR UPDATE',[$p['reservation_id']]);$p=DB::one('SELECT * FROM payments WHERE id=? FOR UPDATE',[$id]);if($p['voided_at'])throw new HttpError('Already voided.',409);$settlement=DB::one('SELECT * FROM cancellation_settlements WHERE reservation_id=? FOR UPDATE',[$p['reservation_id']]);if($settlement&&($settlement['status']!=='review_required'||DB::one('SELECT id FROM cancellation_refunds WHERE reservation_id=? LIMIT 1',[$p['reservation_id']])))throw new HttpError('A settled cancellation payment cannot be voided. Contact an administrator to resolve it.',409);DB::run('UPDATE payments SET voided_at=NOW(),void_reason=?,voided_by=? WHERE id=?',[$reason,$u['id'],$id]);if($settlement){$paid=DB::one('SELECT COALESCE(SUM(amount),0) paid FROM payments WHERE reservation_id=? AND voided_at IS NULL',[$p['reservation_id']]);$cents=money_cents($paid['paid']);DB::run('UPDATE cancellation_settlements SET paid_at_cancel=?,non_refundable_fee=?,retained_amount=0,status=?,processed_by=NULL,processed_at=NULL,notes=? WHERE reservation_id=?',[decimal($cents),decimal(intdiv($cents,2)),$cents>0?'review_required':'no_payment','Payment #'.$id.' was voided; review the updated payment total.',$p['reservation_id']]);}audit('void','payments',$id,$reason);notify_team('Payment #'.$id.' voided. Review the reservation balance.');});
     }
     public static function settleGuestCancellation(array $u,int $id,array $d): void {
         Auth::require($u,'payments.manage');
         $action=choice($d,'action',['settlement-retain','settlement-refund']);
+        if($action==='settlement-retain')throw new HttpError('This cancellation policy requires refunding half of the recorded payment. Record the refund after it has been sent.',409);
         $notes=field($d,'notes',500);
         DB::transaction(function()use($u,$id,$d,$action,$notes){
             $r=DB::one('SELECT * FROM reservations WHERE id=? FOR UPDATE',[$id]);
@@ -262,13 +263,6 @@ final class Resort {
             if(!$s||$s['status']==='no_payment')throw new HttpError('There is no recorded payment to settle.',409);
             if($s['status']!=='review_required')throw new HttpError('This cancellation settlement has already been recorded.',409);
             $paid=money_cents($s['paid_at_cancel']);$fee=money_cents($s['non_refundable_fee']);
-            if($action==='settlement-retain'){
-                if($paid>$fee)throw new HttpError('The guest paid more than the non-refundable fee. Record the excess refund first.',409);
-                DB::run("UPDATE cancellation_settlements SET retained_amount=?,status='retained',notes=?,processed_by=?,processed_at=NOW() WHERE reservation_id=?",[decimal($paid),$notes,$u['id'],$id]);
-                audit('cancellation_retained','reservations',$id,'Retained PHP '.decimal($paid).'; '.$notes);
-                notify_team($r['reference'].' cancellation reviewed: PHP '.decimal($paid).' retained under the non-refundable fee.');
-                return;
-            }
             $amount=money_cents($d['amount']??'');
             if($amount<=0)throw new HttpError('Enter a refund amount greater than zero.');
             $method=choice($d,'method',['cash','bank_transfer','ewallet']);
@@ -276,7 +270,7 @@ final class Resort {
             $remaining=$paid-money_cents(DB::one('SELECT COALESCE(SUM(amount),0) total FROM cancellation_refunds WHERE reservation_id=?',[$id])['total']);
             if($amount>$remaining)throw new HttpError('Refund amount exceeds the remaining recorded payment.');
             $retained=$remaining-$amount;
-            if($retained>$fee)throw new HttpError('Refund at least PHP '.decimal($retained-$fee).' so the retained amount does not exceed the 50% non-refundable fee.');
+            if($retained>$fee)throw new HttpError('Refund at least PHP '.decimal($retained-$fee).' so no more than half of the payment remains retained.');
             DB::run('INSERT INTO cancellation_refunds(reservation_id,amount,method,reference,notes,recorded_by) VALUES(?,?,?,?,?,?)',[$id,decimal($amount),$method,$reference,$notes,$u['id']]);
             $refundId=DB::id();
             DB::run("UPDATE cancellation_settlements SET retained_amount=?,status='refund_recorded',notes=?,processed_by=?,processed_at=NOW() WHERE reservation_id=?",[decimal($retained),$notes,$u['id'],$id]);

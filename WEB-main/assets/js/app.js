@@ -11,7 +11,6 @@ function updateChartTheme(){
   chart.update('none');
  });
 }
-window.addEventListener('resort360:themechange',updateChartTheme);
 updateChartTheme();
 function facilityDetailsPayload(facility){
  return E(JSON.stringify({id:facility.id,status:facility.status,archived_at:facility.archived_at,name:facility.name,type:facility.type,capacity:facility.capacity,nightly_rate:facility.nightly_rate,description:facility.description,image_path:facility.image_path}));
@@ -91,13 +90,12 @@ function cancellationSettlementPanel(r){
  const s=r.cancellation_settlement;if(!s)return '';
  const refunds=r.cancellation_refunds||[],paid=Number(s.paid_at_cancel),fee=Number(s.non_refundable_fee),refunded=refunds.reduce((sum,x)=>sum+Number(x.amount),0),remaining=Math.max(0,paid-refunded),suggested=Math.max(0,remaining-fee);
  const retainedLabel=s.status==='review_required'?'Pending review':money(s.retained_amount);
- let content=`<p class="mb-2">Paid when cancelled: <strong>${E(money(paid))}</strong> · Non-refundable fee: <strong>${E(money(fee))}</strong> · Retained: <strong>${E(retainedLabel)}</strong></p>`;
+ let content=`<p class="mb-2">Paid when cancelled: <strong>${E(money(paid))}</strong> · Half to retain: <strong>${E(money(fee))}</strong> · Retained: <strong>${E(retainedLabel)}</strong></p>`;
  if(s.status==='no_payment')content+='<div class="alert alert-info mb-0">No payment was recorded. No collection or refund was made.</div>';
  else if(s.status==='review_required'){
-  content+='<div class="alert alert-warning">Review the payment before closing this item. The system does not send or collect money.</div>';
-  if(paid<=fee)content+='<button type="button" class="btn btn-outline-secondary mb-3" id="retainGuestCancellation">Confirm payment retained</button>';
-  content+=`<form id="cancellationRefundForm" class="row g-2"><div class="col-sm-4"><label class="form-label" for="cancelRefundAmount">Refund already sent</label><input class="form-control" id="cancelRefundAmount" name="amount" type="number" min="0.01" max="${remaining.toFixed(2)}" step="0.01" value="${suggested.toFixed(2)}" required></div><div class="col-sm-4"><label class="form-label" for="cancelRefundMethod">Method</label><select class="form-select" id="cancelRefundMethod" name="method"><option value="cash">Cash</option><option value="bank_transfer">Bank transfer</option><option value="ewallet">E-wallet</option></select></div><div class="col-sm-4"><label class="form-label" for="cancelRefundReference">Reference</label><input class="form-control" id="cancelRefundReference" name="reference" maxlength="100"></div><div class="col-12"><label class="form-label" for="cancelRefundNotes">Notes</label><input class="form-control" id="cancelRefundNotes" name="notes" maxlength="500" required placeholder="Record how the refund was settled"></div><div class="col-12"><button class="btn btn-primary" type="submit">Record refund sent</button></div></form>`;
-  if(suggested>0)content+='<p class="small text-muted mt-2 mb-0">Suggested refund returns the payment above the 50% fee. Adjust only to match the amount actually returned.</p>';
+  content+='<div class="alert alert-warning">Refund half of the amount paid when the guest cancelled. Send the refund manually first; this system only records it and does not transfer money.</div>';
+  content+=`<form id="cancellationRefundForm" class="row g-2"><div class="col-sm-4"><label class="form-label" for="cancelRefundAmount">Refund amount (half of paid)</label><input class="form-control" id="cancelRefundAmount" name="amount" type="number" min="0.01" max="${remaining.toFixed(2)}" step="0.01" value="${suggested.toFixed(2)}" required></div><div class="col-sm-4"><label class="form-label" for="cancelRefundMethod">Method</label><select class="form-select" id="cancelRefundMethod" name="method"><option value="cash">Cash</option><option value="bank_transfer">Bank transfer</option><option value="ewallet">E-wallet</option></select></div><div class="col-sm-4"><label class="form-label" for="cancelRefundReference">Reference</label><input class="form-control" id="cancelRefundReference" name="reference" maxlength="100"></div><div class="col-12"><label class="form-label" for="cancelRefundNotes">Notes</label><input class="form-control" id="cancelRefundNotes" name="notes" maxlength="500" required placeholder="Record how the refund was settled"></div><div class="col-12"><button class="btn btn-primary" type="submit">Record refund sent</button></div></form>`;
+  if(suggested>0)content+=`<p class="small text-muted mt-2 mb-0">Suggested refund: ${E(money(suggested))} (half of the recorded payment). Adjust only to match the amount actually sent.</p>`;
  }
  else content+=`<div class="alert alert-success mb-0">Settlement recorded as <strong>${s.status==='retained'?'fee retained':'refund recorded'}</strong>${s.notes?` · ${E(s.notes)}`:''}</div>`;
  if(refunds.length)content+=`<h3 class="fs-6 mt-3">Refund records</h3>${tableHtml(refunds,[['amount','Amount'],['method','Method'],['reference','Reference'],['notes','Notes'],['created_at','Recorded']])}`;
@@ -105,8 +103,6 @@ function cancellationSettlementPanel(r){
 }
 function bindCancellationSettlement(el,r){
  const refresh=async()=>{await loadTable();await recordAction({action:'view',id:r.id});};
- const retain=el.querySelector('#retainGuestCancellation');
- if(retain)retain.onclick=async()=>{if(!await R360.confirm('Confirm payment retained?','This records the payment as retained under the published 50% non-refundable fee. No money is moved.'))return;retain.disabled=true;try{await R360.api('records','PATCH',{action:'settlement-retain',notes:'Retained under the 50% non-refundable cancellation fee.'},{module:'reservations',id:r.id});R360.toast('Cancellation settlement recorded.');await refresh();}catch(error){R360.error(error);retain.disabled=false;}};
  const form=el.querySelector('#cancellationRefundForm');
  if(form)form.onsubmit=async event=>{event.preventDefault();const button=form.querySelector('[type=submit]');button.disabled=true;try{await R360.api('records','PATCH',{action:'settlement-refund',...Object.fromEntries(new FormData(form))},{module:'reservations',id:r.id});R360.toast('Refund record saved.');await refresh();}catch(error){R360.error(error);button.disabled=false;}};
 }
@@ -406,7 +402,7 @@ async function recordAction({action,id,status}){
    const answer=await Swal.fire({title,input:'textarea',inputLabel:'Reason to include in the guest email',inputAttributes:{maxlength:1000},inputValidator:v=>v.trim()?undefined:'A reason is required.',showCancelButton:true,confirmButtonText:'Update and notify guest'});
    if(!answer.isConfirmed)return;data={action:'status',status,reason:answer.value};
   }else{
-   const note=user.role==='guest'&&status==='cancelled'?'The 50% non-refundable fee applies to a guest cancellation. Admin and reception will review recorded payments; refunds are not automatic.':'The booking will update. Confirmation and cancellation updates are emailed to the guest.';
+   const note=user.role==='guest'&&status==='cancelled'?'Half of the payments recorded at cancellation is refundable and half is retained. Admin and reception will review it; refunds are sent manually, not automatically.':'The booking will update. Confirmation and cancellation updates are emailed to the guest.';
    if(!await R360.confirm(title,note))return;data={action:'status',status};
   }
  }
@@ -442,6 +438,6 @@ async function showReschedule(id){
  const send=async data=>{if(busy)return;busy=true;el.querySelectorAll('button').forEach(b=>b.disabled=true);try{await R360.api('records','PATCH',data,{module:'reservations',id});R360.toast('Reschedule updated.');await showReschedule(id);await loadTable();}catch(error){const box=el.querySelector('#rescheduleError');box.textContent=error.message;box.classList.remove('d-none');}finally{busy=false;el.querySelectorAll('button').forEach(b=>b.disabled=false);}};
  const requestForm=el.querySelector('#rescheduleRequestForm');if(requestForm)requestForm.onsubmit=e=>{e.preventDefault();send({action:'request_reschedule',...Object.fromEntries(new FormData(requestForm))});};
  const quoteForm=el.querySelector('#rescheduleQuoteForm');if(quoteForm)quoteForm.onsubmit=e=>{e.preventDefault();send({action:'quote_reschedule',...Object.fromEntries(new FormData(quoteForm))});};
- const accept=el.querySelector('#acceptReschedule');if(accept)accept.onclick=async()=>{if(await R360.confirm('Accept this reschedule?',`New total ${money(request.new_total)}, including additional fee ${money(request.fee)}. The 50% reservation fee remains non-refundable if you cancel.`))send({action:'accept_reschedule'});};
+ const accept=el.querySelector('#acceptReschedule');if(accept)accept.onclick=async()=>{if(await R360.confirm('Accept this reschedule?',`New total ${money(request.new_total)}, including additional fee ${money(request.fee)}. If you later cancel, half of the payments recorded at cancellation is refundable and half is retained.`))send({action:'accept_reschedule'});};
  const reject=el.querySelector('#rejectReschedule');if(reject)reject.onclick=async()=>{if(guest){if(await R360.confirm('Withdraw this reschedule request?','Your original dates remain unchanged.'))send({action:'reject_reschedule'});}else{const result=await Swal.fire({title:'Reject reschedule',input:'textarea',inputLabel:'Reason for guest',inputValidator:v=>v.trim()?undefined:'Enter a reason.',showCancelButton:true});if(result.isConfirmed)send({action:'reject_reschedule',note:result.value});}};
 }

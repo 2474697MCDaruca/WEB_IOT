@@ -570,9 +570,9 @@ html[data-theme="dark"] .landing-page {
   box-shadow: 0 8px 28px #041a2235;
   backdrop-filter: blur(12px);
 }
-.landing-page .landing-header :is(.nav-link, .quiet-link, .navbar-toggler, .theme-toggle) { color: var(--landing-on-image); }
+.landing-page .landing-header :is(.nav-link, .quiet-link, .navbar-toggler) { color: var(--landing-on-image); }
 .landing-page .landing-header :is(.nav-link, .quiet-link):hover { color: var(--landing-mint); }
-.landing-page .landing-header :is(.navbar-toggler, .theme-toggle) {
+.landing-page .landing-header .navbar-toggler {
   min-width: 44px;
   min-height: 44px;
   background: #092c3280;

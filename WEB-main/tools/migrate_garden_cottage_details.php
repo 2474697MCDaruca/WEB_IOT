@@ -23,7 +23,7 @@ try {
         'Overnight Time: 10 AM Check-in | 9 AM Check-Out',
         'Details:',
         'Beach Front + Swimming Pool Access',
-        'No Entrance Fee',
+        'Entrance fee applies; ask reception for current rates',
         'No Corkage Fee',
         'Highlight:',
         'Perfect for Family, Barkada & Team Outing!',

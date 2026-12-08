@@ -148,17 +148,11 @@ a:hover{color:#075e68}
 @media(prefers-reduced-motion:reduce){.auth-form-wrap,.auth-form-wrap *{transition:none!important}}
 
 /* Shared dark theme */
-.theme-toggle{display:inline-grid;place-items:center;width:40px;height:40px;flex:0 0 40px;border:1px solid #c8ddda;border-radius:11px;background:#ffffffb8;color:#17696a;font-size:17px;cursor:pointer;transition:background-color .18s ease,border-color .18s ease,color .18s ease,transform .18s ease}
-.theme-toggle:hover{transform:translateY(-1px);background:#e2f5ef;color:#075e68}
-.theme-toggle:focus-visible{outline:3px solid #f1a36f;outline-offset:3px}
-.auth-theme-toggle{position:absolute;top:18px;right:18px}
 html[data-theme="dark"]{color-scheme:dark;--ink:#e1eeec;--green:#57cdbb;--lime:#17443f;--muted:#a2b6b5;--line:#2c444a;--paper:#0f1b20;--bs-primary:#48c9b5;--bs-primary-rgb:72,201,181;--bs-body-color:#dbe8e6;--bs-body-bg:#0f1b20;--bs-emphasis-color:#eff8f6;--bs-secondary-color:#a4b8b7;--bs-tertiary-bg:#1a2a30;--bs-border-color:#314a50;--bs-link-color:#75d8c8;--bs-link-hover-color:#a0e8dc}
 html[data-theme="dark"] body{background:radial-gradient(ellipse at 12% 0%,#12363b 0,transparent 35%),linear-gradient(135deg,#0d191e 0%,#13252a 58%,#102329 100%);color:#dce9e7}
 html[data-theme="dark"] a{color:#79daca}
 html[data-theme="dark"] a:hover{color:#a7ece0}
 html[data-theme="dark"] .text-muted{color:#9db1b0!important}
-html[data-theme="dark"] .theme-toggle{border-color:#3a5a60;background:#193037;color:#9ce3d6}
-html[data-theme="dark"] .theme-toggle:hover{background:#24444a;color:#c6f5eb}
 html[data-theme="dark"] .sidebar,html[data-theme="dark"] .sidebar.offcanvas-lg{background:linear-gradient(165deg,#10262d 0%,#123c42 100%)!important}
 html[data-theme="dark"] .sidebar .nav-link{color:#b4c9c7}
 html[data-theme="dark"] .sidebar .nav-link:hover{background:#ffffff16;color:#fff}
@@ -353,7 +347,7 @@ html[data-theme="dark"] .booking-review-room,html[data-theme="dark"] .booking-re
 html[data-theme="dark"] .booking-success-icon{background:#1c4236;color:#9be0ba}
 @media(max-width:767px){.reservation-calendar-panel{padding:14px}.calendar-navigation{width:100%}.calendar-navigation h2{font-size:15px}.calendar-filters{width:100%}.calendar-filters label{flex:1;min-width:130px}.calendar-grid.month-view,.calendar-grid.week-view{grid-template-columns:repeat(7,minmax(155px,1fr));overflow:auto}.calendar-day{min-height:140px}.calendar-counts span{font-size:7px}.booking-progress li{flex-direction:column;gap:4px;text-align:center;font-size:9px}.booking-room-grid{grid-template-columns:1fr}.booking-review-summary>div{display:grid}}
 
-.payment-choice{padding:20px 0;border-top:1px solid #ccd9d5}.payment-choice h3{font-size:1.1rem}.payment-qr img{display:block;width:280px;max-width:100%;height:auto;background:#fff;padding:12px;border-radius:8px}.payment-qr{max-width:460px}
+.payment-choice{padding:20px 0;border-top:1px solid #ccd9d5}.payment-choice h3{font-size:1.1rem}.payment-qr img{display:block;width:280px;max-width:100%;height:auto;background:#fff;padding:12px;border-radius:8px}.payment-qr{max-width:460px;margin-inline:auto;text-align:center}.payment-qr-image{display:flex;justify-content:center}.payment-qr-actions{text-align:center}.payment-qr .alert{text-align:left}
 .payment-qr svg{display:block;width:280px;max-width:100%;height:auto;background:white}.demo-payment-label{font-weight:700;color:#8a4600;background:#fff0ce;padding:12px;border:1px solid #e2bc6b;border-radius:8px;margin:12px 0}
 .proof-upload-section{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px;margin:24px 0}.proof-upload-section h3{font-size:1.2rem;margin:0 0 12px}.proof-upload-section p{margin:0 0 16px;color:var(--muted);font-size:13px}.proof-display-section{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px;margin:24px 0}.proof-display-section h3{font-size:1.2rem;margin:0 0 16px}.proof-image{max-width:100%;height:auto;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.08)}.proof-meta{margin-top:16px;font-size:13px;color:#4e6158}.proof-meta strong{color:#203e35}.slip-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:12px}.slip-meta div{font-size:13px;color:#4e6158}.slip-meta strong{color:#203e35}
 

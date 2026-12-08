@@ -13,7 +13,6 @@
     </section>
     <section class="auth-form-panel">
         <div class="auth-form-wrap">
-            <button type="button" class="theme-toggle auth-theme-toggle" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode"><i class="bi bi-moon-stars" data-theme-icon aria-hidden="true"></i></button>
             <span class="eyebrow">WELCOME TO RESORT360</span>
             <img class="auth-palm" src="assets/img/palm-coast-icon.svg" width="78" height="52" alt="">
             <h2 id="authTitle">Make yourself at home.</h2>
