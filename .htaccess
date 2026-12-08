@@ -1,8 +1,0 @@
-Options -Indexes
-RewriteEngine On
-
-# The application lives in WEB-main/ inside this repository. Forward requests
-# from the hosting document root into that directory while keeping public URLs
-# at the domain root.
-RewriteRule ^$ WEB-main/ [L]
-RewriteRule ^(.+)$ WEB-main/$1 [L]
