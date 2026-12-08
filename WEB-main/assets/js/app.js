@@ -30,8 +30,8 @@ function facilityDetails(description){
   if(/^details\s*:?$/i.test(item)){section=1;continue;}
   if(/^entrance fee\s*:?$/i.test(item)){section=2;continue;}
   if(/^highlight\s*:?$/i.test(item)){section=3;continue;}
-  if(/^open cottage\s*\/\s*tambayan area use has a separate fee/i.test(item)||/^videoke available until 10 pm for an additional fee/i.test(item))continue;
-  if(/^entrance fee applies;? ask reception for current rates\.?$/i.test(item)){legacyEntrance=true;continue;}
+  if(/^free open cottage\s*\/\s*tambayan area\.?$/i.test(item)||/^open cottage\s*\/\s*tambayan area use has a separate fee/i.test(item)||/^free use of videoke until 10 pm\.?$/i.test(item)||/^videoke available until 10 pm for an additional fee/i.test(item))continue;
+  if(/^no entrance fee\.?$/i.test(item)||/^entrance fee applies;? ask reception for current rates\.?$/i.test(item)){legacyEntrance=true;continue;}
   if(section>=0&&section<=2)groups[section].items.push(item);
   else if(section===3)highlight=highlight?`${highlight} ${item}`:item;
   else other.push(item);
