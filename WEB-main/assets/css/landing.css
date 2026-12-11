@@ -1271,3 +1271,27 @@ html[data-theme="dark"] .landing-page .guest-review-card::before { filter: none;
     background-size: min(25vw, 150px) auto, auto, auto !important;
   }
 }
+
+/* Keep the full illustration inside its visible area. */
+.landing-page #guest-reviews.guest-reviews-section::before {
+  background-position: right 6% top 20%, center, center !important;
+  background-size: min(18vw, 230px) auto, auto, auto !important;
+}
+.landing-page .guest-review-card::before {
+  top: 14px;
+  right: 14px;
+  width: 96px;
+  height: 75px;
+}
+@media (max-width: 600px) {
+  .landing-page #guest-reviews.guest-reviews-section::before {
+    background-position: right 5% top 14%, center, center !important;
+    background-size: min(27vw, 160px) auto, auto, auto !important;
+  }
+  .landing-page .guest-review-card::before {
+    top: 12px;
+    right: 12px;
+    width: 80px;
+    height: 62px;
+  }
+}
