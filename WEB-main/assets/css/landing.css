@@ -1209,7 +1209,7 @@ html[data-theme="dark"] .landing-page .guest-review-card::before {
 /* Use an illustrated curling wave instead of circular ornaments. */
 .landing-page #guest-reviews.guest-reviews-section::before {
   background:
-    url("../img/review-wave.svg") right 3% top 12% / min(27vw, 340px) auto no-repeat,
+    url("../img/review-wave.svg?v=2") right 3% top 12% / min(27vw, 340px) auto no-repeat,
     radial-gradient(ellipse at 18% 100%, #66bcae30, transparent 43%),
     linear-gradient(160deg, #174149 0%, #163b42 52%, #203f43 100%) !important;
 }
@@ -1218,7 +1218,7 @@ html[data-theme="dark"] .landing-page .guest-review-card::before {
   right: 7px;
   width: 82px;
   height: 64px;
-  background: url("../img/review-wave.svg") center / contain no-repeat !important;
+  background: url("../img/review-wave.svg?v=2") center / contain no-repeat !important;
   opacity: .88 !important;
 }
 html[data-theme="dark"] .landing-page .guest-review-card::before { filter: none; }
