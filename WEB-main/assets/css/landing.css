@@ -1155,3 +1155,31 @@ html[data-theme="dark"] .landing-page .guest-review-card::before {
   border-color: #f0d8a477;
   background: radial-gradient(circle, #fff5d655 0 38%, #fff5d624 39% 63%, transparent 64%);
 }
+
+/* Keep the guest feedback decoration wave-only. */
+.landing-page .guest-reviews-section::before {
+  background:
+    radial-gradient(ellipse at 22% 100%, #66bcae30, transparent 43%),
+    radial-gradient(ellipse at 82% 2%, #ffffffa6, transparent 46%),
+    linear-gradient(160deg, #eef9f4 0%, #e5f5f1 52%, #edf8f2 100%);
+}
+.landing-page .guest-review-card::before {
+  top: 13px;
+  right: 15px;
+  width: 82px;
+  height: 42px;
+  border: 0;
+  border-radius: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 56'%3E%3Cpath d='M2 18c14-14 26 14 40 0s26 14 40 0 26 14 36 0M2 38c14-14 26 14 40 0s26 14 40 0 26 14 36 0' fill='none' stroke='%233b9b8d' stroke-linecap='round' stroke-width='4'/%3E%3C/svg%3E") center / contain no-repeat;
+  opacity: .45;
+}
+html[data-theme="dark"] .landing-page .guest-reviews-section::before {
+  background:
+    radial-gradient(ellipse at 22% 100%, #53afa03b, transparent 43%),
+    radial-gradient(ellipse at 82% 2%, #ffffff18, transparent 46%),
+    linear-gradient(160deg, #1b4147 0%, #1a4449 52%, #203f43 100%);
+}
+html[data-theme="dark"] .landing-page .guest-review-card::before {
+  filter: brightness(0) invert(1);
+  opacity: .22;
+}
