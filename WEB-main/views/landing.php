@@ -5,8 +5,8 @@ $title='A little room to unwind';$extraCss='assets/css/landing.css?v='.filemtime
 $signedIn=false;$landingUser=null;
 if(isset($_SESSION['user_id'])) {try {$landingUser=Auth::user();$signedIn=true;} catch(Throwable) {}}
 $isGuest=$landingUser&&$landingUser['role']==='guest';
-$publicFeedback=null;
-try{$publicFeedback=GuestPortal::publicFeedback();}catch(Throwable $error){error_log('Public feedback unavailable: '.$error->getMessage());}
+$publicFeedback=null;$requestedReviewPage=filter_var($_GET['reviews']??1,FILTER_VALIDATE_INT);$requestedReviewPage=$requestedReviewPage===false?1:max(1,$requestedReviewPage);
+try{$publicFeedback=GuestPortal::publicFeedback($requestedReviewPage);}catch(Throwable $error){error_log('Public feedback unavailable: '.$error->getMessage());}
 require __DIR__.'/layouts/head.php';
 $workspaceUrl=$isGuest?'index.php#reservations':'index.php';
 $bookingUrl=$signedIn?$workspaceUrl:'login.php';
@@ -66,8 +66,8 @@ $bookingLabel=$signedIn?($isGuest?'Open guest portal':'Open workspace'):'Sign in
     <?php elseif(!$publicFeedback['count']): ?>
       <p class="review-empty">No guest reviews yet. Ratings and comments will appear here after guests share their completed-stay feedback.</p>
     <?php else: ?>
-      <div class="review-summary"><strong><?=e($publicFeedback['average'])?><small> / 5</small></strong><span>Based on <?=e($publicFeedback['count'])?> guest review<?=$publicFeedback['count']===1?'':'s'?></span></div>
-      <div class="guest-review-grid">
+      <div class="review-summary"><div class="review-rating-total"><strong><?=e($publicFeedback['average'])?><small> / 5</small></strong><span class="review-stars-summary" aria-label="Average rating <?=e($publicFeedback['average'])?> out of 5"><?=str_repeat('★',(int)round((float)$publicFeedback['average']))?><span><?=str_repeat('☆',5-(int)round((float)$publicFeedback['average']))?></span></span></div><div class="review-count-summary"><span><strong><?=e($publicFeedback['count'])?></strong> guest review<?=$publicFeedback['count']===1?'':'s'?></span><small>Ratings from completed stays</small></div></div>
+      <div class="guest-review-grid review-count-<?=count($publicFeedback['rows'])?>">
         <?php foreach($publicFeedback['rows'] as $review): $rating=(int)$review['rating']; ?>
         <article class="guest-review-card">
           <div class="review-stars" aria-label="<?=e($rating)?> out of 5 stars"><span aria-hidden="true"><?=str_repeat('★',$rating).str_repeat('☆',5-$rating)?></span><span class="review-score"><?=e($rating)?> / 5</span></div>
@@ -75,7 +75,9 @@ $bookingLabel=$signedIn?($isGuest?'Open guest portal':'Open workspace'):'Sign in
           <footer><span><i class="bi bi-patch-check" aria-hidden="true"></i> Verified guest stay</span><time datetime="<?=e($review['reviewed_on'])?>"><?=e(date('M j, Y',strtotime($review['reviewed_on'])))?></time></footer>
         </article>
         <?php endforeach; ?>
-      </div><p class="review-caption">Showing the latest <?=count($publicFeedback['rows'])?> review<?=count($publicFeedback['rows'])===1?'':'s'?>. Ratings include all completed-stay feedback.</p>
+      </div>
+      <?php if($publicFeedback['pages']>1): ?><nav class="review-pagination" aria-label="Guest review pages"><span>Showing <?=e($publicFeedback['first'])?>–<?=e($publicFeedback['last'])?> of <?=e($publicFeedback['count'])?></span><div><?php if($publicFeedback['page']>1): ?><a class="review-page-link" href="home.php?reviews=<?=$publicFeedback['page']-1?>#guest-reviews" rel="prev"><i class="bi bi-arrow-left" aria-hidden="true"></i><span>Newer</span></a><?php endif; ?><span class="review-page-number">Page <?=e($publicFeedback['page'])?> of <?=e($publicFeedback['pages'])?></span><?php if($publicFeedback['page']<$publicFeedback['pages']): ?><a class="review-page-link" href="home.php?reviews=<?=$publicFeedback['page']+1?>#guest-reviews" rel="next"><span>Older</span><i class="bi bi-arrow-right" aria-hidden="true"></i></a><?php endif; ?></div></nav><?php endif; ?>
+      <p class="review-caption">Guest comments are shared without names or booking details.</p>
     <?php endif; ?>
   </section>
   <section class="planning-section" id="how-it-works">

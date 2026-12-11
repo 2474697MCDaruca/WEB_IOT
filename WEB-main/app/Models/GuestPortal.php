@@ -2,11 +2,13 @@
 declare(strict_types=1);
 
 final class GuestPortal {
-    public static function publicFeedback(): array {
+    public static function publicFeedback(int $page = 1): array {
         $from="guest_feedback f JOIN reservations r ON r.id=f.reservation_id WHERE r.status='checked_out'";
         $summary=DB::one("SELECT COUNT(*) count,ROUND(AVG(f.rating),1) average FROM $from");
-        $rows=DB::all("SELECT f.rating,f.review,DATE(f.created_at) reviewed_on FROM $from ORDER BY f.created_at DESC,f.id DESC LIMIT 6");
-        return ['count'=>(int)$summary['count'],'average'=>$summary['average'],'rows'=>$rows];
+        $count=(int)$summary['count'];$perPage=3;$pages=max(1,(int)ceil($count/$perPage));$page=min($pages,max(1,$page));
+        $base=$count>0?(int)floor($count/$pages):0;$extra=$count%$pages;$size=$base+($page<=$extra?1:0);$offset=($page-1)*$base+min($page-1,$extra);
+        $rows=$size?DB::all("SELECT f.rating,f.review,DATE(f.created_at) reviewed_on FROM $from ORDER BY f.created_at DESC,f.id DESC LIMIT $size OFFSET $offset"):[];
+        return ['count'=>$count,'average'=>$summary['average'],'rows'=>$rows,'page'=>$page,'pages'=>$pages,'first'=>$count?($offset+1):0,'last'=>$offset+count($rows)];
     }
     public static function extensionRequests(array $u): array {
         self::requireReception($u);
