@@ -1448,3 +1448,5 @@ dl.guest-stay-details>div:nth-child(3){grid-area:checkout}
 dl.guest-stay-details>div:nth-child(4){grid-area:guests}
 dl.guest-stay-details>div:nth-child(5){grid-area:days}
 @media(max-width:767px){.detail-grid.guest-stay-details{grid-template-columns:minmax(0,1fr);grid-template-areas:'room' 'checkin' 'checkout' 'guests' 'days'}}
+
+.detail-grid.guest-stay-details{max-width:780px;margin-inline:auto;text-align:center}
