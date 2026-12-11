@@ -294,7 +294,8 @@ final class Resort {
     public static function reservationStatus(array $u,int $id,array $d): void {
         $status=choice($d,'status',['confirmed','checked_in','checked_out','cancelled','rejected']);
         $reason=in_array($status,['cancelled','rejected'])?field($d,'reason',1000,$u['role']!=='guest'):'';
-        DB::transaction(function()use($u,$id,$status,$reason){
+        $emailId=null;
+        DB::transaction(function()use($u,$id,$status,$reason,&$emailId){
             DB::all('SELECT id FROM facilities ORDER BY id FOR UPDATE');$r=DB::one('SELECT * FROM reservations WHERE id=? FOR UPDATE',[$id]);if(!$r)throw new HttpError('Reservation not found.',404);self::owner($u,$r);
             if($u['role']==='guest'&&$status!=='cancelled')throw new HttpError('Guests can only cancel a reservation.',403);
             $allowed=['pending'=>['confirmed','cancelled','rejected'],'confirmed'=>['checked_in','cancelled'],'checked_in'=>['checked_out']];
@@ -313,7 +314,7 @@ final class Resort {
             }
             if(in_array($status,['confirmed','cancelled','checked_in','checked_out'],true)){
                 $detail=match($status){'confirmed'=>'Your booking is confirmed. '.CashPayments::POLICY,'cancelled'=>$u['role']==='guest'?'You cancelled this reservation. '.CashPayments::POLICY:'The resort has cancelled this reservation. Reason: '.$reason.'. Please do not travel for this booking. Contact reception to arrange settlement of any payment already made.','checked_in'=>'Reception has recorded your check-in. We hope you enjoy your stay.',default=>'Thank you for choosing MNB Beach Resort.'};
-                ReservationEmails::queue(array_replace($r,['status'=>$status]),$status,$detail);
+                $emailId=ReservationEmails::queue(array_replace($r,['status'=>$status]),$status,$detail);
             }
             if($status==='cancelled'&&$u['role']==='guest'){
                 $paidCents=money_cents($paid['paid']);
@@ -322,6 +323,9 @@ final class Resort {
                 notify_team($r['reference'].' cancelled by the guest. '.($paidCents>0?'PHP '.decimal($paidCents).' recorded; cancellation settlement review required.':'No payment was recorded; no settlement is due.'));
             }elseif(in_array($status,['cancelled','rejected'])&&money_cents($paid['paid'])>0)notify_team($r['reference'].' closed with recorded payments. Review manual settlement.');
         });
+        // Deliver after commit so the email cannot describe a check-in that later rolls back.
+        // The worker still retries transient SMTP failures.
+        if($emailId!==null)ReservationEmails::deliver($emailId);
     }
     public static function payment(array $u,array $d): array {
         Auth::require($u,'payments.manage');$rid=integer($d,'reservation_id');$amount=money_cents($d['amount']??'');if($amount<=0)throw new HttpError('Payment must be greater than zero.');
