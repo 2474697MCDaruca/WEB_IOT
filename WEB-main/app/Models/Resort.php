@@ -29,6 +29,7 @@ final class Resort {
             if(in_array($m,['payments','cash_requests'])){$where[]='g.user_id=?';$args[]=$u['id'];}
             if($m==='facilities')$where[]="t.type IN ('room','cottage') AND t.archived_at IS NULL";
         }
+        if($m==='facilities'&&$u['role']==='receptionist'&&!Auth::can($u,'facilities.manage'))$where[]="t.type IN ('room','cottage')";
         if($m==='devices')$where[]="t.sensor_type='temperature'";
         if($m==='notifications'){$where[]='t.user_id=?';$args[]=$u['id'];}
         if(in_array($m,['guests','facilities']) && !($m==='facilities'&&$u['role']==='guest'))$where[]='t.archived_at IS '.(($q['archived']??'0')==='1'?'NOT NULL':'NULL');
@@ -375,6 +376,19 @@ final class Resort {
         if($m==='reservations')return isset($d['units'])?self::reserveGroup($u,$d):self::reserve($u,$d,$id);
         if($m==='cash_requests'){if($id)throw new HttpError('Payment slips cannot be edited. Cancel and generate a new slip.',405);return CashPayments::create($u,$d);}
         if($m==='payments'){if($id)throw new HttpError('Payment records cannot be edited.',405);return self::payment($u,$d);}
+        if($m==='facilities'&&!Auth::can($u,'facilities.manage')){
+            Auth::require($u,'facilities.availability');
+            if(!$id)throw new HttpError('Reception can update room and cottage availability only.',403);
+            $status=choice($d,'status',['available','maintenance']);
+            return DB::transaction(function()use($u,$id,$status){
+                $old=DB::one("SELECT id,type,status FROM facilities WHERE id=? AND archived_at IS NULL FOR UPDATE",[$id]);
+                if(!$old||!in_array($old['type'],['room','cottage'],true))throw new HttpError('Room or cottage not found.',404);
+                if($status==='maintenance'&&DB::one('SELECT id FROM reservations WHERE facility_id=? AND status IN '.self::ACTIVE.' LIMIT 1',[$id]))throw new HttpError('This room or cottage has active reservations. Resolve them before marking it for maintenance.',409);
+                DB::run('UPDATE facilities SET status=? WHERE id=?',[$status,$id]);
+                audit('update','facilities',$id,'Availability changed from '.$old['status'].' to '.$status.'.');
+                return ['id'=>$id,'status'=>$status];
+            });
+        }
         $perm=['guests'=>'guests.manage','facilities'=>'facilities.manage','maintenance'=>'maintenance.manage','users'=>'users.manage','devices'=>'devices.manage'];
         if(!isset($perm[$m]))throw new HttpError('Unsupported operation.',405);Auth::require($u,$perm[$m]);
         return DB::transaction(function()use($u,$m,$d,$id){

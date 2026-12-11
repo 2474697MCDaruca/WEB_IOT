@@ -4,7 +4,10 @@ final class Auth {
     public static function user(): array {
         $u=DB::one('SELECT u.id,u.name,u.email,u.active,u.role_id,u.session_version,r.name role FROM users u JOIN roles r ON r.id=u.role_id WHERE u.id=?',[$_SESSION['user_id']??0]);
         if(!$u||!$u['active']||$u['session_version']!==($_SESSION['version']??null)) {unset($_SESSION['user_id']); throw new HttpError('Your session has expired. Please sign in.',401);}
-        $u['permissions']=array_column(DB::all('SELECT p.name FROM permissions p JOIN role_permissions rp ON rp.permission_id=p.id WHERE rp.role_id=?',[$u['role_id']]),'name'); return $u;
+        $u['permissions']=array_column(DB::all('SELECT p.name FROM permissions p JOIN role_permissions rp ON rp.permission_id=p.id WHERE rp.role_id=?',[$u['role_id']]),'name');
+        // Keep receptionist availability editing enabled on databases that have not yet run its permission migration.
+        if($u['role']==='receptionist'&&!in_array('facilities.availability',$u['permissions'],true))$u['permissions'][]='facilities.availability';
+        return $u;
     }
     public static function can(array $u,string $p): bool {return in_array($p,$u['permissions'],true);}
     public static function require(array $u,string $p): void {if(!self::can($u,$p))throw new HttpError('You do not have permission for this action.',403);}
