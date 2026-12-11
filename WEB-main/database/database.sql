@@ -261,3 +261,24 @@ CREATE TABLE IF NOT EXISTS sea_level_readings (
     INDEX idx_sea_level_time (device_id,received_at),
     FOREIGN KEY (device_id) REFERENCES devices(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS reservation_extensions (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    reservation_id INT NOT NULL,
+    previous_departure DATE NOT NULL,
+    departure DATE NOT NULL,
+    extra_nights INT NOT NULL,
+    nightly_rate DECIMAL(12,2) NOT NULL,
+    additional DECIMAL(12,2) NOT NULL,
+    previous_total DECIMAL(12,2) NOT NULL,
+    status ENUM('requested','approved','rejected') NOT NULL,
+    response VARCHAR(500) NOT NULL DEFAULT '',
+    requested_by INT NOT NULL,
+    reviewed_by INT NULL,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    reviewed_at DATETIME NULL,
+    FOREIGN KEY (reservation_id) REFERENCES reservations(id) ON DELETE CASCADE,
+    FOREIGN KEY (requested_by) REFERENCES users(id),
+    FOREIGN KEY (reviewed_by) REFERENCES users(id),
+    INDEX (reservation_id, status)
+) ENGINE=InnoDB;

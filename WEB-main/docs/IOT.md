@@ -1,5 +1,53 @@
 # ESP32 temperature and humidity integration
 
+## Hosted website connection
+
+The current sketches in `iot/resort360_esp32/` and `iot/resort360_water_monitor/`
+send to `https://mnbresort.site/WEB-main/api/sensor.php`. Configure the `config.h`
+inside the relevant sketch folder using the device key issued by that hosted
+website. Local database keys only work if the same device record exists online.
+
+Use ESP32 Arduino core **3.3.12 or newer**. Both sketches validate HTTPS using
+the built-in CA bundle and wait for NTP clock synchronization. The configured
+2.4 GHz Wi-Fi must have internet and NTP access. Upload the changed sketch to
+the matching board; editing `config.h` alone does not change installed firmware.
+Temperature uploads run every 30 seconds; water uploads run every 6 seconds.
+
+For a temperature board connected by USB, this command forwards actual serial
+readings through the computer's internet connection:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File tools/start_sensor_usb_bridge.ps1 -Port COM3
+```
+
+The bridge reads the endpoint and key from the sketch's `config.h`. Use
+`-MaxSamples 1` for a single accepted sample. For a water board use
+`tools/start_water_usb_bridge.ps1 -Port <its-COM-port>`. Only one process can
+open a serial port, so close Serial Monitor before running a bridge. Keep the
+computer and bridge running for USB forwarding; direct Wi-Fi firmware does
+not require the bridge. Avoid running both transports for the same device.
+
+The dashboard marks a device online after the API accepts a new real sample;
+it becomes stale when readings stop. A 401 response means the hosted device
+is disabled or its key does not match. No synthetic readings are needed.
+
+Verified on 2026-12-09: the temperature sketch compiled for
+`esp32:esp32:esp32` with core 3.3.12 and was flashed to the temperature board
+on COM3. Two successive direct Wi-Fi uploads returned HTTP 200 from the
+hosted API, with actual measurements near 31.5 C and 60% humidity. The
+temporary USB bridge was stopped after this check. Keep the board powered
+and its configured Wi-Fi connected to the internet.
+
+The separate water ESP32 was subsequently identified by its actual
+`Raw: 0 | Detected: NORMAL | State: NORMAL` serial output and flashed on COM3.
+Direct HTTPS uploads returned HTTP 200. Intermittent connection-refused
+errors were observed, followed by two successful HTTP 200 retries/uploads.
+Its measured raw ADC value was 0 during this check; wet-sensor response and
+threshold calibration have not been verified. View its readings at
+`https://mnbresort.site/WEB-main/index.php#sea_level` (Sea Level Monitoring).
+
+The LAN-only notes below describe the earlier local installation.
+
 The web ingestion path is implemented and tested with real HTTP requests against MariaDB. Physical ESP32/DHT22 operation, wiring, sensor accuracy and Wi-Fi coverage were **not** tested because no device was supplied.
 
 ## Configure a device

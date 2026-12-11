@@ -66,7 +66,13 @@ final class Resort {
         $sort=in_array($q['sort']??'',$sorts,true)?$q['sort']:'id';$dir=($q['direction']??'desc')==='asc'?'ASC':'DESC';
         $size=$export?10000:min(100,max(1,(int)($q['per_page']??10)));$page=min(max(1,(int)($q['page']??1)),max(1,(int)ceil($total/$size)));$offset=($page-1)*$size;
         $rows=DB::all("SELECT $cols FROM $from WHERE $sqlWhere ORDER BY t.$sort $dir LIMIT $size OFFSET $offset",$args);
+        $extensions=[];
+        if($m==='reservations'&&$rows){
+            $ids=array_column($rows,'id');$placeholders=implode(',',array_fill(0,count($ids),'?'));
+            foreach(DB::all("SELECT id,reservation_id,previous_departure,departure,extra_nights,nightly_rate,additional,status,response,created_at,reviewed_at FROM reservation_extensions WHERE reservation_id IN ($placeholders) ORDER BY id DESC",$ids) as $extension)$extensions[$extension['reservation_id']][]=$extension;
+        }
         foreach($rows as &$r){
+            if($m==='reservations')$r['extensions']=$extensions[$r['id']]??[];
             if($m==='reservations'){ $r['balance']=decimal(money_cents($r['total'])-money_cents($r['paid']));$r['payment_status']=(float)$r['balance']<=0?'paid':((float)$r['paid']>0?'partial':'unpaid'); }
             if($m==='cash_requests')$r['balance']=decimal(money_cents($r['booking_total'])-money_cents($r['paid']));
             if($m==='devices')$r['alert']=$r['temperature']!==null&&($r['temperature']<$r['min_temp']||$r['temperature']>$r['max_temp']);
@@ -99,6 +105,74 @@ final class Resort {
         if(Auth::can($u,'maintenance.manage'))$r['staff']=DB::all('SELECT id,name FROM users WHERE active=1 AND role_id IN (1,3) ORDER BY name');
         if(Auth::can($u,'payments.manage'))$r['reservations']=DB::all("SELECT r.id,r.total,COALESCE((SELECT SUM(p.amount) FROM payments p WHERE p.reservation_id=r.id AND p.voided_at IS NULL),0) paid,CONCAT(r.reference,' · ',g.name) name FROM reservations r JOIN guests g ON g.id=r.guest_id WHERE r.status IN ('pending','confirmed','checked_in','checked_out') AND r.total>COALESCE((SELECT SUM(p.amount) FROM payments p WHERE p.reservation_id=r.id AND p.voided_at IS NULL),0) ORDER BY r.id DESC");
         return $r;
+    }
+    public static function extendStay(array $u,int $id,array $d): array {
+        $action=choice($d,'action',['quote_extension','extend_stay','request_extension','reject_extension']);
+        if($u['role']!=='guest')Auth::require($u,'reservations.manage');
+        elseif(!in_array($action,['quote_extension','request_extension'],true))throw new HttpError('Reception must process stay extensions.',403);
+        return DB::transaction(function()use($u,$id,$d,$action){
+            // Use the same lock order as new bookings and status changes.
+            DB::all('SELECT id FROM facilities ORDER BY id FOR UPDATE');
+            $r=DB::one('SELECT * FROM reservations WHERE id=? FOR UPDATE',[$id]);
+            if(!$r)throw new HttpError('Reservation not found.',404);
+            self::owner($u,$r);
+            $pending=DB::one("SELECT * FROM reservation_extensions WHERE reservation_id=? AND status='requested' FOR UPDATE",[$id]);
+            if($action==='reject_extension'){
+                if(!$pending||integer($d,'request_id')!==(int)$pending['id'])throw new HttpError('This extension request is no longer pending.',409);
+                $response=field($d,'response',500);
+                DB::run("UPDATE reservation_extensions SET status='rejected',response=?,reviewed_by=?,reviewed_at=NOW() WHERE id=?",[$response,$u['id'],$pending['id']]);
+                $g=DB::one('SELECT user_id FROM guests WHERE id=?',[$r['guest_id']]);
+                if($g['user_id'])notify_user((int)$g['user_id'],$r['reference'].' extension request declined: '.$response);
+                audit('extension_rejected','reservations',$id,$response);return ['id'=>$pending['id']];
+            }
+            if(!in_array($r['status'],['confirmed','checked_in'],true))throw new HttpError('Only confirmed or checked-in reservations can be extended.',409);
+            [, $departure]=dates(['arrival'=>$r['arrival'],'departure'=>$d['departure']??''],false);
+            $today=(new DateTimeImmutable('now',new DateTimeZone('Asia/Manila')))->format('Y-m-d');
+            if($departure<=$r['departure']||$departure<=$today)throw new HttpError('Choose a later check-out date after today.');
+            $extensionFrom=$r['departure']<$today?$today:$r['departure'];
+            $facility=DB::one("SELECT id FROM facilities WHERE id=? AND status='available' AND archived_at IS NULL",[$r['facility_id']]);
+            $collision=$facility?DB::one("SELECT id FROM reservations WHERE facility_id=? AND id<>? AND status IN ('pending','confirmed','checked_in') AND arrival<? AND departure>?",[$r['facility_id'],$id,$departure,$r['departure']]):null;
+            if(!$facility||$collision){
+                $message=!$facility?'This room is not available for an extension.':'This room has another reservation during the requested extension.';
+                if($action==='quote_extension'){
+                    $suggestions=DB::all("SELECT f.id,f.name,f.type,f.nightly_rate FROM facilities f WHERE f.id<>? AND f.archived_at IS NULL AND f.status='available' AND f.type IN ('room','cottage') AND f.capacity>=? AND NOT EXISTS(SELECT 1 FROM reservations x WHERE x.facility_id=f.id AND x.status IN ('pending','confirmed','checked_in') AND x.arrival<? AND x.departure>?) ORDER BY f.nightly_rate,f.name LIMIT 5",[$r['facility_id'],$r['guests_count'],$departure,$extensionFrom]);
+                    return ['available'=>false,'message'=>$message,'from'=>$extensionFrom,'departure'=>$departure,'suggestions'=>$suggestions];
+                }
+                throw new HttpError($message.' Choose another room available for the full extension period.',409);
+            }
+            $n=(int)(new DateTimeImmutable($r['departure']))->diff(new DateTimeImmutable($departure))->days;
+            $additional=$n*money_cents($r['nightly_rate']);
+            $total=money_cents($r['total'])+$additional;
+            if($total>9999999999)throw new HttpError('The extended total exceeds the supported booking amount.');
+            $paid=money_cents(DB::one('SELECT COALESCE(SUM(amount),0) paid FROM payments WHERE reservation_id=? AND voided_at IS NULL',[$id])['paid']);
+            $overdue=$r['departure']<$today?(int)(new DateTimeImmutable($r['departure']))->diff(new DateTimeImmutable($today))->days:0;
+            $requestedNights=(int)(new DateTimeImmutable($extensionFrom))->diff(new DateTimeImmutable($departure))->days;
+            $quote=['id'=>$id,'previous_departure'=>$r['departure'],'departure'=>$departure,'previous_total'=>$r['total'],'extra_nights'=>$n,'requested_nights'=>$requestedNights,'overdue_nights'=>$overdue,'nightly_rate'=>$r['nightly_rate'],'additional'=>decimal($additional),'total'=>decimal($total),'paid'=>decimal($paid),'balance'=>decimal(max(0,$total-$paid))];
+            if($action==='quote_extension')return $quote;
+            if(field($d,'expected_departure',10)!==$r['departure']||money_cents($d['expected_total']??'')!==money_cents($r['total']))throw new HttpError('The booking changed. Close this dialog and review a fresh quote.',409);
+            if(($d['guest_agreed']??false)!==true)throw new HttpError('Confirm that the guest agrees to the extra dates and charge.');
+            if($action==='request_extension'){
+                if($u['role']!=='guest')throw new HttpError('Guests submit extension requests; reception can confirm an extension.',403);
+                if($pending)throw new HttpError('An extension request is already awaiting reception review.',409);
+                DB::run("INSERT INTO reservation_extensions(reservation_id,previous_departure,departure,extra_nights,nightly_rate,additional,previous_total,status,requested_by) VALUES(?,?,?,?,?,?,?,'requested',?)",[$id,$r['departure'],$departure,$n,$r['nightly_rate'],decimal($additional),$r['total'],$u['id']]);
+                $requestId=DB::id();notify_team($r['reference'].' requests an extension until '.$departure.'. Review it in Guest requests or Reservations.');
+                audit('extension_requested','reservations',$id,'Requested check-out '.$departure);return $quote+['request_id'=>$requestId];
+            }
+            if($pending&&((int)($d['request_id']??0)!==(int)$pending['id']||$pending['departure']!==$departure||$pending['previous_departure']!==$r['departure']||money_cents($pending['additional'])!==$additional))throw new HttpError('Review the pending guest request first. Decline it before arranging different dates.',409);
+            if(!$pending&&!empty($d['request_id']))throw new HttpError('This extension request is no longer pending.',409);
+            $note=field($d,'note',500,false);
+            if(DB::one("SELECT id FROM cash_requests c WHERE reservation_id=? AND state='pending' AND (transaction_reference<>'' OR EXISTS(SELECT 1 FROM cash_request_proofs cp WHERE cp.slip_id=c.id))",[$id]))throw new HttpError('Verify the pending e-payment before extending this stay.',409);
+            DB::run('UPDATE reservations SET departure=?,total=? WHERE id=?',[$departure,decimal($total),$id]);
+            CashPayments::closePending($id,'Stay extended. Use the updated payment slip.');
+            $updated=array_replace($r,['departure'=>$departure,'total'=>decimal($total)]);
+            CashPayments::ensureConfirmed($updated,(int)$u['id']);
+            if($pending)DB::run("UPDATE reservation_extensions SET status='approved',reviewed_by=?,reviewed_at=NOW() WHERE id=?",[$u['id'],$pending['id']]);
+            else DB::run("INSERT INTO reservation_extensions(reservation_id,previous_departure,departure,extra_nights,nightly_rate,additional,previous_total,status,requested_by,reviewed_by,reviewed_at) VALUES(?,?,?,?,?,?,?,'approved',?,?,NOW())",[$id,$r['departure'],$departure,$n,$r['nightly_rate'],decimal($additional),$r['total'],$u['id'],$u['id']]);
+            audit('stay_extended','reservations',$id,'Approved by user '.$u['id'].'; departure '.$r['departure'].' -> '.$departure.'; additional PHP '.decimal($additional).'; guest agreed. '.$note);
+            $g=DB::one('SELECT user_id FROM guests WHERE id=?',[$r['guest_id']]);
+            if($g['user_id'])notify_user((int)$g['user_id'],$r['reference'].' extended until '.$departure.'. Additional charge PHP '.decimal($additional).'. Check Payment for your updated balance.');
+            return $quote;
+        });
     }
     public static function availability(array $q,?array $u=null): array {
         [$a,$b]=dates($q);$count=integer($q,'guests_count',1,1000);
@@ -144,7 +218,14 @@ final class Resort {
         $last=$first->modify('last day of this month');
         $facility=DB::one("SELECT id,status FROM facilities WHERE id=? AND archived_at IS NULL AND type IN ('room','cottage')",[$facilityId]);
         if(!$facility)throw new HttpError('Room or cottage not found.',404);
-        $reservations=DB::all("SELECT arrival,departure,status FROM reservations WHERE facility_id=? AND status IN ".self::ACTIVE." AND arrival<=? AND departure>? ORDER BY arrival",[$facilityId,$last->format('Y-m-d'),$first->format('Y-m-d')]);
+        $exclude=0;
+        if(isset($q['reservation_id'])){
+            $exclude=integer($q,'reservation_id');$reservation=DB::one('SELECT * FROM reservations WHERE id=?',[$exclude]);
+            if(!$reservation)throw new HttpError('Reservation not found.',404);
+            self::owner($u,$reservation);
+            if(!in_array($reservation['status'],['confirmed','checked_in'],true)||(int)$reservation['facility_id']!==$facilityId)throw new HttpError('Choose the room of your confirmed reservation.',409);
+        }
+        $reservations=DB::all("SELECT arrival,departure,status FROM reservations WHERE facility_id=? AND id<>? AND status IN ".self::ACTIVE." AND arrival<=? AND departure>? ORDER BY arrival",[$facilityId,$exclude,$last->format('Y-m-d'),$first->format('Y-m-d')]);
         return ['facility_id'=>$facilityId,'status'=>$facility['status'],'month'=>$month,'reservations'=>$reservations];
     }
     private static function owner(array $u,array $r): void {if($u['role']==='guest'){ $g=DB::one('SELECT user_id FROM guests WHERE id=?',[$r['guest_id']]);if((int)$g['user_id']!==$u['id'])throw new HttpError('Reservation not found.',404); }else Auth::require($u,'reservations.manage');}

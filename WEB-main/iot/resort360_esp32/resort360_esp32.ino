@@ -2,6 +2,8 @@
 #include <Wire.h>
 #include <WiFi.h>
 #include <HTTPClient.h>
+#include <NetworkClientSecure.h>
+#include <time.h>
 #include <DHT.h>
 #include <Adafruit_GFX.h>
 #include <Adafruit_SSD1306.h>
@@ -25,7 +27,8 @@ void setup() {
     + String((uint32_t)ESP.getEfuseMac(), HEX) + "-" + String(esp_random(), HEX);
   WiFi.mode(WIFI_STA);
   WiFi.setAutoReconnect(true);
-  WiFi.begin("ZTE_2.4G_uM6dQk", "FSLQQrMV");
+  WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
+  configTime(0, 0, "pool.ntp.org", "time.google.com");
 }
 
 void loop() {
@@ -76,14 +79,23 @@ void loop() {
     pendingPayload = "{\"sample_id\":\"" + sampleId + "\",\"temperature\":"
       + String(temperature, 2) + ",\"humidity\":" + String(humidity, 2) + "}";
   }
+  // Certificate validation requires a synchronized clock (ESP32 core 3.3.12+).
+  if (time(nullptr) < 1700000000) {
+    Serial.println("Waiting for network time before HTTPS upload.");
+    return;
+  }
+  NetworkClientSecure client;
+  client.useBuiltinCACertBundle();
   HTTPClient http;
-  http.setConnectTimeout(2000);
-  http.setTimeout(2000);
-  if (!http.begin(RESORT_ENDPOINT)) return;
+  http.setConnectTimeout(10000);
+  http.setTimeout(10000);
+  if (!http.begin(client, RESORT_ENDPOINT)) return;
   http.addHeader("Content-Type", "application/json");
   http.addHeader("Authorization", String("Bearer ") + RESORT_DEVICE_KEY);
   int code = http.POST(pendingPayload);
   Serial.printf("Resort360 HTTP status: %d\n", code);
+  if (code < 0) Serial.printf("Upload error: %s\n", HTTPClient::errorToString(code).c_str());
+  if (code > 0 && code != 200 && code != 201) Serial.println(http.getString());
   // Keep identical sample ID and values for retries after transient failures.
   if (code == 200 || code == 201 || code == 409 || code == 422) pendingPayload = "";
   if (code == 401) Serial.println("Check device key and enabled status.");

@@ -5,6 +5,8 @@ $title='A little room to unwind';$extraCss='assets/css/landing.css?v='.filemtime
 $signedIn=false;$landingUser=null;
 if(isset($_SESSION['user_id'])) {try {$landingUser=Auth::user();$signedIn=true;} catch(Throwable) {}}
 $isGuest=$landingUser&&$landingUser['role']==='guest';
+$publicFeedback=null;
+try{$publicFeedback=GuestPortal::publicFeedback();}catch(Throwable $error){error_log('Public feedback unavailable: '.$error->getMessage());}
 require __DIR__.'/layouts/head.php';
 $workspaceUrl=$isGuest?'index.php#reservations':'index.php';
 $bookingUrl=$signedIn?$workspaceUrl:'login.php';
@@ -19,6 +21,7 @@ $bookingLabel=$signedIn?($isGuest?'Open guest portal':'Open workspace'):'Sign in
       <ul class="navbar-nav ms-auto align-items-md-center gap-md-4">
         <li class="nav-item"><a class="nav-link" href="#how-it-works">Plan your stay</a></li>
         <li class="nav-item"><a class="nav-link" href="#resort-gallery">Resort photos</a></li>
+        <li class="nav-item"><a class="nav-link" href="#guest-reviews">Guest reviews</a></li>
         <li class="nav-item"><a class="nav-link" href="#questions">Good to know</a></li>
         <?php if($signedIn): ?><li class="nav-item"><button class="quiet-link" type="button" id="landingLogout">Sign out</button></li><?php endif; ?>
         <li class="nav-item"><a class="btn btn-primary" href="<?=e($bookingUrl)?>"><?=e($bookingLabel)?> <i class="bi bi-arrow-right ms-2"></i></a></li>
@@ -55,6 +58,25 @@ $bookingLabel=$signedIn?($isGuest?'Open guest portal':'Open workspace'):'Sign in
       <figure class="resort-photo-card"><img src="assets/img/resort-gallery/pool-cottages.jpg" alt="Swimming pool and cottages surrounded by resort gardens." width="768" height="1024" loading="lazy" decoding="async"><figcaption>Pool and cottages</figcaption></figure>
       <figure class="resort-photo-card"><img src="assets/img/resort-gallery/pool-garden.jpg" alt="Resort swimming pool framed by greenery and forested hills." width="768" height="1024" loading="lazy" decoding="async"><figcaption>Green surroundings</figcaption></figure>
     </div>
+  </section>
+  <section class="landing-container guest-reviews-section" id="guest-reviews" aria-labelledby="guestReviewsTitle">
+    <div class="section-heading"><div><span class="landing-kicker">FROM OUR GUESTS</span><h2 id="guestReviewsTitle">Stories from their stay.</h2></div><p>Ratings and feedback shared by guests after a completed stay.</p></div>
+    <?php if($publicFeedback===null): ?>
+      <p class="review-empty">Guest reviews are temporarily unavailable. Please check again later.</p>
+    <?php elseif(!$publicFeedback['count']): ?>
+      <p class="review-empty">No guest reviews yet. Ratings and comments will appear here after guests share their completed-stay feedback.</p>
+    <?php else: ?>
+      <div class="review-summary"><strong><?=e($publicFeedback['average'])?><small> / 5</small></strong><span>Based on <?=e($publicFeedback['count'])?> guest review<?=$publicFeedback['count']===1?'':'s'?></span></div>
+      <div class="guest-review-grid">
+        <?php foreach($publicFeedback['rows'] as $review): $rating=(int)$review['rating']; ?>
+        <article class="guest-review-card">
+          <div class="review-stars" aria-label="<?=e($rating)?> out of 5 stars"><span aria-hidden="true"><?=str_repeat('★',$rating).str_repeat('☆',5-$rating)?></span><span class="review-score"><?=e($rating)?> / 5</span></div>
+          <?php if(trim($review['review'])!==''): ?><blockquote><?=e($review['review'])?></blockquote><?php endif; ?>
+          <footer><span><i class="bi bi-patch-check" aria-hidden="true"></i> Verified guest stay</span><time datetime="<?=e($review['reviewed_on'])?>"><?=e(date('M j, Y',strtotime($review['reviewed_on'])))?></time></footer>
+        </article>
+        <?php endforeach; ?>
+      </div><p class="review-caption">Showing the latest <?=count($publicFeedback['rows'])?> review<?=count($publicFeedback['rows'])===1?'':'s'?>. Ratings include all completed-stay feedback.</p>
+    <?php endif; ?>
   </section>
   <section class="planning-section" id="how-it-works">
     <div class="landing-container planning-layout"><div class="planning-intro"><span class="landing-kicker">A SIMPLE WAY TO GET AWAY</span><h2>From “let’s go”<br>to looking forward<br>to it.</h2><p>Keep your plans in one place, from your first request to your reservation updates.</p><a href="<?=e($signedIn?$workspaceUrl:'login.php?mode=register')?>" class="quiet-link"><?=$signedIn?'Open my workspace':'Create your guest account'?> <i class="bi bi-arrow-up-right ms-2"></i></a></div><div class="planning-steps">

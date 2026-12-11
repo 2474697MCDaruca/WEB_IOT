@@ -48,6 +48,7 @@ try {
     if($route==='guest-portal'){
         $resource=field($_GET,'resource',30);
         if($method==='GET'){
+            if($resource==='extension-requests')json_response(GuestPortal::extensionRequests($u));
             if($resource==='requests')json_response(GuestPortal::requests($u,isset($_GET['type'])?choice($_GET,'type',['service','support']):''));
             if($resource==='stay-preferences')json_response(GuestPortal::stayPreferences($u));
             if($resource==='feedback')json_response(GuestPortal::feedback($u));
@@ -70,6 +71,7 @@ try {
         }
     }
     if($route==='facility-dates'&&$method==='GET')json_response(Resort::facilityDates($u,$_GET));
+    if($route==='reschedule-availability'&&$method==='GET')json_response(Reschedules::availability($u,integer($_GET,'reservation_id'),$_GET));
     if($route==='payment-proof'&&$method==='POST'){CashPayments::uploadProof($u,integer($_POST,'id'),$_FILES['proof']??[]);json_response([],'Payment receipt uploaded for verification.');}
     if($route==='payment-proof'&&$method==='GET'){$id=integer($_GET,'id');$rows=Resort::list($u,'cash_requests',['id'=>$id])['rows'];if(!$rows)throw new HttpError('Payment slip not found.',404);if($rows[0]['status']==='paid'){header('Location: cash-slip.php?id='.$id,true,303);exit;}$proof=CashPayments::proof($u,$id);header('Content-Type: '.$proof['proof_mime']);header('X-Content-Type-Options: nosniff');header('Cache-Control: private, no-store');header('Content-Disposition: inline; filename=payment-proof.'.(['image/png'=>'png','image/jpeg'=>'jpg','image/webp'=>'webp'][$proof['proof_mime']]));echo $proof['proof_data'];exit;}
     if($route==='demo-start'&&$method==='POST'){$d=body();json_response(DemoPayments::start($u,integer($d,'id'),$d));}
@@ -150,6 +152,7 @@ try {
         if($method==='DELETE'){Resort::archive($u,$m,$id,false);json_response([],'Record archived.');}
         if($method==='PATCH'){
             $action=$d['action']??'save';
+            if($m==='reservations'&&in_array($action,['quote_extension','extend_stay','request_extension','reject_extension'],true))json_response(Resort::extendStay($u,$id,$d),'Extension processed.');
             if($action==='restore'){Resort::archive($u,$m,$id,true);json_response([],'Record restored.');}
             if($m==='reservations'&&in_array($action,['request_reschedule','quote_reschedule','accept_reschedule','reject_reschedule'],true))json_response(Reschedules::act($u,$id,$d),'Reschedule updated.');if($m==='reservations'&&$action==='status'){Resort::reservationStatus($u,$id,$d);json_response([],'Reservation status updated.');}if($m==='reservations'&&in_array($action,['settlement-retain','settlement-refund'],true)){Resort::settleGuestCancellation($u,$id,$d);json_response([],'Cancellation settlement recorded.');}
             if($m==='cash_requests')json_response(CashPayments::act($u,$id,$d),'Payment slip updated.');

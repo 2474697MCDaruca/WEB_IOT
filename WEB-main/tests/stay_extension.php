@@ -1,0 +1,111 @@
+<?php
+declare(strict_types=1);
+if(PHP_SAPI!=='cli'){http_response_code(404);exit;}
+require __DIR__.'/../app/bootstrap.php';
+// Always use a uniquely named disposable database on the isolated test server.
+$name='resort360_test_extension_'.bin2hex(random_bytes(5));
+$config=array_replace($config,['db_host'=>'127.0.0.1','db_port'=>'3307','db_name'=>$name,'db_user'=>'root','db_pass'=>'']);
+$server=new PDO('mysql:host=127.0.0.1;port=3307;charset=utf8mb4','root','',[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION]);
+$assert=static function(bool $ok,string $message):void{if(!$ok)throw new RuntimeException($message);echo "PASS $message\n";};
+$reject=static function(callable $fn,int $status,string $label)use($assert):void{
+    try{$fn();}catch(HttpError $e){$assert($e->status===$status,$label);return;}
+    throw new RuntimeException('Expected rejection: '.$label);
+};
+try{
+    $schema=file_get_contents(__DIR__.'/../database/database.sql');
+    $schema=str_replace(['CREATE DATABASE IF NOT EXISTS resort360 ','USE resort360;'],['CREATE DATABASE IF NOT EXISTS '.$name.' ','USE '.$name.';'],$schema);
+    $server->exec($schema);
+    DB::run("INSERT INTO users(role_id,name,email,password_hash) VALUES(2,'Extension Test','extend@example.test','unused')");$uid=DB::id();
+    DB::run("INSERT INTO guests(user_id,name,email,phone) VALUES(?,'Extension Guest','extend@example.test','09000000000')",[$uid]);$gid=DB::id();
+    DB::run("INSERT INTO facilities(name,type,capacity,nightly_rate,status,description) VALUES('Extension Room','room',2,2000,'available','Test')");$fid=DB::id();
+    $arrival=date('Y-m-d',strtotime('-1 day'));$old=date('Y-m-d',strtotime('+1 day'));$new=date('Y-m-d',strtotime('+3 days'));$later=date('Y-m-d',strtotime('+4 days'));
+    DB::run("INSERT INTO reservations(reference,guest_id,facility_id,arrival,departure,guests_count,nightly_rate,total,status,notes,created_by) VALUES('EXT-TEST',?,?,?,?,1,2000,4500,'checked_in','Original note',?)",[$gid,$fid,$arrival,$old,$uid]);$rid=DB::id();
+    DB::run("INSERT INTO payments(reservation_id,amount,method,reference,notes,recorded_by) VALUES(?,4500,'cash','EXT-PAID','Original payment',?)",[$rid,$uid]);
+    $u=['id'=>$uid,'role'=>'receptionist','permissions'=>['reservations.manage']];
+    $data=['action'=>'quote_extension','departure'=>$new];
+    $q=Resort::extendStay($u,$rid,$data);
+    $assert($q['additional']==='4000.00'&&$q['total']==='8500.00'&&$q['balance']==='4000.00','Quote adds two nights and preserves original charges and paid credit');
+    $assert(DB::one('SELECT departure FROM reservations WHERE id=?',[$rid])['departure']===$old,'Quote leaves original booking unchanged');
+    $save=['action'=>'extend_stay','departure'=>$new,'expected_departure'=>$old,'expected_total'=>'4500.00','guest_agreed'=>true];
+    $reject(fn()=>Resort::extendStay(['id'=>$uid,'role'=>'guest','permissions'=>[]],$rid,$save),403,'Guest cannot approve an extension');
+    $reject(fn()=>Resort::extendStay($u,$rid,array_replace($data,['departure'=>$old])),422,'Same departure is rejected');
+    $reject(fn()=>Resort::extendStay($u,$rid,array_replace($data,['departure'=>'2026-02-30'])),422,'Invalid date is rejected');
+    $reject(fn()=>Resort::extendStay($u,$rid,array_replace($save,['guest_agreed'=>false])),422,'Guest agreement is required');
+    DB::run("INSERT INTO reservations(reference,guest_id,facility_id,arrival,departure,guests_count,nightly_rate,total,status,notes,created_by) VALUES('EXT-NEXT',?,?,?,?,1,2000,6000,'confirmed','Next guest',?)",[$gid,$fid,$old,$later,$uid]);$next=DB::id();
+    foreach(['pending','confirmed','checked_in'] as $status){
+        DB::run('UPDATE reservations SET status=? WHERE id=?',[$status,$next]);
+        $reject(fn()=>Resort::extendStay($u,$rid,$save),409,'Same-day '.$status.' arrival blocks saving an earlier quote');
+    }
+    $assert(DB::one('SELECT total FROM reservations WHERE id=?',[$rid])['total']==='4500.00','Rejected conflict does not change total');
+    DB::run("UPDATE reservations SET status='confirmed',arrival=? WHERE id=?",[$new,$next]);
+    $q=Resort::extendStay($u,$rid,$data);
+    $assert($q['departure']===$new,'Arrival exactly on extended departure remains allowed');
+    DB::run("UPDATE facilities SET status='maintenance' WHERE id=?",[$fid]);
+    $reject(fn()=>Resort::extendStay($u,$rid,$save),409,'Maintenance blocks extension');
+    DB::run("UPDATE facilities SET status='available' WHERE id=?",[$fid]);
+    $reject(fn()=>Resort::extendStay($u,$rid,array_replace($save,['expected_total'=>'4000.00'])),409,'Stale price is rejected');
+    DB::run("UPDATE reservations SET status='confirmed' WHERE id=?",[$rid]);
+    $confirmedQuote=Resort::extendStay($u,$rid,$data);
+    $assert($confirmedQuote['additional']==='4000.00','Confirmed bookings can request extra nights without rescheduling');
+    DB::run("UPDATE reservations SET status='pending' WHERE id=?",[$rid]);
+    $reject(fn()=>Resort::extendStay($u,$rid,$save),409,'Unconfirmed bookings cannot extend');
+    DB::run("UPDATE reservations SET status='checked_in' WHERE id=?",[$rid]);
+    DB::run("INSERT INTO cash_requests(reference,reservation_id,guest_id,guest_name,facility_name,arrival,departure,total_at_issue,amount,notes,created_by,transaction_reference) VALUES('EXT-SLIP',?,?,'Extension Guest','Extension Room',?,?,4500,100,'Test pending payment',?,'PAYMENT-TEST')",[$rid,$gid,$arrival,$old,$uid]);$oldSlip=DB::id();
+    $reject(fn()=>Resort::extendStay($u,$rid,$save),409,'Unverified e-payment blocks extension');
+    DB::run("UPDATE cash_requests SET transaction_reference='' WHERE id=?",[$oldSlip]);
+    $guest=['id'=>$uid,'role'=>'guest','permissions'=>[]];
+    $request=array_replace($save,['action'=>'request_extension']);
+    $reject(fn()=>Resort::extendStay(['id'=>$uid+1000,'role'=>'guest','permissions'=>[]],$rid,$data),404,'Another guest cannot inspect the extension quote');
+    $requested=Resort::extendStay($guest,$rid,$request);
+    $assert(DB::one('SELECT departure FROM reservations WHERE id=?',[$rid])['departure']===$old,'Guest request does not extend the booking before approval');
+    $reject(fn()=>Resort::extendStay($guest,$rid,$request),409,'Duplicate guest request is rejected');
+    $history=Resort::list($guest,'reservations',['id'=>$rid])['rows'][0]['extensions'];
+    $assert(count($history)===1&&$history[0]['status']==='requested'&&$history[0]['additional']==='4000.00','Guest can see pending dates and price in their reservation');
+    $assert(count(GuestPortal::extensionRequests($u))===1,'Reception sees the pending extension in Guest requests');
+    Resort::extendStay($u,$rid,['action'=>'reject_extension','request_id'=>$requested['request_id'],'response'=>'Please discuss another room.']);
+    $history=Resort::list($guest,'reservations',['id'=>$rid])['rows'][0]['extensions'];
+    $assert($history[0]['status']==='rejected'&&$history[0]['response']==='Please discuss another room.','Guest sees reception rejection and reason');
+    $requested=Resort::extendStay($guest,$rid,$request);
+    $save['request_id']=$requested['request_id'];
+    DB::run('UPDATE reservations SET arrival=? WHERE id=?',[$old,$next]);
+    $reject(fn()=>Resort::extendStay($u,$rid,$save),409,'New incoming booking blocks approval of a guest request');
+    DB::run('UPDATE reservations SET arrival=? WHERE id=?',[$new,$next]);
+    Resort::extendStay($u,$rid,$save);
+    $history=Resort::list($guest,'reservations',['id'=>$rid])['rows'][0]['extensions'];
+    $assert($history[0]['status']==='approved'&&(int)$history[0]['extra_nights']===2,'Approved extra nights remain visible to the guest');
+    $assert(count(GuestPortal::extensionRequests($u))===0,'Approved requests leave the reception pending queue');
+    $r=DB::one('SELECT * FROM reservations WHERE id=?',[$rid]);
+    $assert($r['departure']===$new&&$r['arrival']===$arrival&&$r['status']==='checked_in'&&$r['notes']==='Original note','Extension preserves arrival, status and notes');
+    $assert(DB::one('SELECT SUM(amount) paid FROM payments WHERE reservation_id=?',[$rid])['paid']==='4500.00','Existing payments remain unchanged');
+    $slip=DB::one("SELECT * FROM cash_requests WHERE reservation_id=? AND state='pending'",[$rid]);
+    $assert($slip['amount']==='4000.00'&&$slip['departure']===$new,'Updated slip contains the new balance and departure');
+    $assert(DB::one('SELECT state FROM cash_requests WHERE id=?',[$oldSlip])['state']==='cancelled','Old pending slip is retired');
+    $assert((int)DB::one("SELECT COUNT(*) n FROM audit_logs WHERE entity_id=? AND action='stay_extended'",[$rid])['n']===1,'Extension approval is audited');
+    $reject(fn()=>Resort::extendStay($u,$rid,$save),422,'Repeated submission cannot charge twice');
+    DB::run("UPDATE reservations SET status='confirmed' WHERE id=?",[$rid]);
+    $calendar=Resort::facilityDates($guest,['facility_id'=>$fid,'reservation_id'=>$rid,'month'=>substr($old,0,7)]);
+    $assert(count(array_filter($calendar['reservations'],fn($row)=>$row['arrival']===$arrival))===0,'Reschedule calendar excludes the current booking');
+    $quote=Reschedules::availability($guest,$rid,['arrival'=>$old,'departure'=>$new]);
+    $assert($quote['available']===true,'Rescheduling may overlap the original booking');
+    $reject(fn()=>Reschedules::availability($guest,$rid,['arrival'=>$old,'departure'=>$later]),409,'Reschedule date range rejects an incoming booking');
+    $reject(fn()=>Resort::facilityDates(['id'=>$uid+1000,'role'=>'guest'],['facility_id'=>$fid,'reservation_id'=>$rid,'month'=>substr($old,0,7)]),404,'Calendar cannot exclude another guest booking');
+    $reject(fn()=>Reschedules::availability(['id'=>$uid+1000,'role'=>'guest'],$rid,['arrival'=>$old,'departure'=>$new]),404,'Another guest cannot check private reschedule availability');
+    $assert(array_keys($calendar['reservations'][0])===['arrival','departure','status'],'Reschedule calendar reveals no guest details');
+    DB::run("UPDATE reservations SET status='cancelled' WHERE id=?",[$next]);
+    $confirmedRequest=['action'=>'request_extension','departure'=>$later,'expected_departure'=>$new,'expected_total'=>'8500.00','guest_agreed'=>true];
+    $requested=Resort::extendStay($guest,$rid,$confirmedRequest);
+    Resort::extendStay($u,$rid,array_replace($confirmedRequest,['action'=>'extend_stay','request_id'=>$requested['request_id']]));
+    $confirmed=DB::one('SELECT * FROM reservations WHERE id=?',[$rid]);
+    $assert($confirmed['status']==='confirmed'&&$confirmed['arrival']===$arrival&&$confirmed['departure']===$later&&$confirmed['total']==='10500.00','Confirmed extension approval adds nights while preserving arrival and confirmed status');
+    DB::run("UPDATE reservations SET status='checked_out' WHERE id=?",[$rid]);
+    $before=GuestPortal::publicFeedback();
+    GuestPortal::createFeedback($guest,['reservation_id'=>$rid,'rating'=>2,'review'=>'<script>alert("review")</script> A real guest review.']);
+    $public=GuestPortal::publicFeedback();
+    $assert($public['count']===$before['count']+1&&(int)$public['rows'][0]['rating']===2,'Landing feedback includes lower ratings from completed stays');
+    $assert(array_keys($public['rows'][0])===['rating','review','reviewed_on'],'Public feedback excludes guest identity and booking details');
+    ob_start();require __DIR__.'/../views/landing.php';$html=ob_get_clean();
+    $assert(str_contains($html,'&lt;script&gt;alert')&&!str_contains($html,'<script>alert("review")</script>'),'Landing escapes guest review markup');
+    $assert(str_contains($html,'id="guest-reviews"')&&str_contains($html,'2 / 5'),'Landing renders the actual guest rating');
+}finally{
+    $server->exec('DROP DATABASE `'.$name.'`');
+}

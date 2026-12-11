@@ -1,6 +1,8 @@
 #include <Arduino.h>
 #include <WiFi.h>
 #include <HTTPClient.h>
+#include <NetworkClientSecure.h>
+#include <time.h>
 #include <freertos/FreeRTOS.h>
 #include <freertos/task.h>
 #include <freertos/queue.h>
@@ -26,6 +28,7 @@ void uploadTask(void*) {
   WiFi.mode(WIFI_STA);
   WiFi.setAutoReconnect(true);
   WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
+  configTime(0, 0, "pool.ntp.org", "time.google.com");
   for (;;) {
     if (WiFi.status() == WL_CONNECTED) {
       if (!wasConnected) {
@@ -40,15 +43,23 @@ void uploadTask(void*) {
           + "\",\"raw_value\":" + String(sample.raw) + "}";
       }
       if (!pending.isEmpty()) {
+        if (time(nullptr) < 1700000000) {
+          Serial.println("Waiting for network time before HTTPS upload.");
+          vTaskDelay(pdMS_TO_TICKS(6000));
+          continue;
+        }
+        NetworkClientSecure client;
+        client.useBuiltinCACertBundle();
         HTTPClient http;
-        http.setConnectTimeout(2000);
-        http.setTimeout(2000);
-        if (http.begin(RESORT_ENDPOINT)) {
+        http.setConnectTimeout(10000);
+        http.setTimeout(10000);
+        if (http.begin(client, RESORT_ENDPOINT)) {
           http.addHeader("Content-Type", "application/json");
           http.addHeader("Authorization", String("Bearer ") + RESORT_DEVICE_KEY);
           int code = http.POST(pending);
           Serial.printf("Water upload HTTP: %d\n", code);
           if (code < 0) Serial.printf("Water upload error: %s\n", HTTPClient::errorToString(code).c_str());
+          if (code > 0 && code != 200 && code != 201) Serial.println(http.getString());
           if (code == 200 || code == 201 || code == 409 || code == 422) pending = "";
           if (code == 401) Serial.println("Check water device key / active status.");
           http.end();

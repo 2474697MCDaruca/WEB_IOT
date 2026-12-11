@@ -2,6 +2,16 @@
 declare(strict_types=1);
 
 final class GuestPortal {
+    public static function publicFeedback(): array {
+        $from="guest_feedback f JOIN reservations r ON r.id=f.reservation_id WHERE r.status='checked_out'";
+        $summary=DB::one("SELECT COUNT(*) count,ROUND(AVG(f.rating),1) average FROM $from");
+        $rows=DB::all("SELECT f.rating,f.review,DATE(f.created_at) reviewed_on FROM $from ORDER BY f.created_at DESC,f.id DESC LIMIT 6");
+        return ['count'=>(int)$summary['count'],'average'=>$summary['average'],'rows'=>$rows];
+    }
+    public static function extensionRequests(array $u): array {
+        self::requireReception($u);
+        return DB::all("SELECT e.id,e.reservation_id,e.previous_departure,e.departure,e.extra_nights,e.additional,r.reference booking,g.name guest FROM reservation_extensions e JOIN reservations r ON r.id=e.reservation_id JOIN guests g ON g.id=r.guest_id WHERE e.status='requested' ORDER BY e.created_at,e.id LIMIT 500");
+    }
     private static function guestId(array $u): int {
         if (($u['role']??'')!=='guest') throw new HttpError('This page is available to guests only.',403);
         $guest=DB::one('SELECT id FROM guests WHERE user_id=?',[$u['id']]);

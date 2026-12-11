@@ -1,6 +1,17 @@
 <?php
 declare(strict_types=1);
 final class Reschedules {
+ public static function availability(array $u,int $rid,array $d): array {
+  $r=DB::one('SELECT * FROM reservations WHERE id=?',[$rid]);
+  if(!$r)throw new HttpError('Reservation not found.',404);
+  if($u['role']==='guest'){
+   $g=DB::one('SELECT user_id FROM guests WHERE id=?',[$r['guest_id']]);
+   if((int)$g['user_id']!==(int)$u['id'])throw new HttpError('Reservation not found.',404);
+  }else Auth::require($u,'reservations.manage');
+  if($r['status']!=='confirmed')throw new HttpError('Only confirmed reservations can be rescheduled.',409);
+  [$a,$b,$n]=dates($d);self::available($r,$a,$b);
+  return ['available'=>true,'nights'=>$n];
+ }
  public static function act(array $u,int $rid,array $d): array {
   $action=choice($d,'action',['request_reschedule','quote_reschedule','accept_reschedule','reject_reschedule']);
   return DB::transaction(function()use($u,$rid,$d,$action){

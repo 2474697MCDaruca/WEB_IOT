@@ -368,6 +368,17 @@ html[data-theme="dark"] .booking-success-icon{background:#1c4236;color:#9be0ba}
 .bi-water::before{content:""!important;display:inline-block;width:1.25em;height:1.25em;vertical-align:-.15em;background-color:currentColor;-webkit-mask:url('../img/palm-coast-icon.svg') center/contain no-repeat;mask:url('../img/palm-coast-icon.svg') center/contain no-repeat;}
 /* Room availability: status colors match the calendar legend in every theme. */
 .direct-booking-calendar{border:1px solid #36515c;border-radius:14px;padding:12px;background:#101f24;color:#f4f7f8}
+#rescheduleRequestForm [data-reschedule-calendar]{width:100%;max-width:390px;margin-inline:auto;padding:10px}
+#rescheduleRequestForm .direct-calendar-heading{margin-bottom:6px}
+#rescheduleRequestForm .direct-calendar-heading>strong{font-size:16px}
+#rescheduleRequestForm .direct-calendar-heading .btn{min-width:30px;min-height:30px;font-size:24px;padding:0 8px}
+#rescheduleRequestForm .direct-calendar-grid{gap:3px}
+#rescheduleRequestForm .direct-calendar-weekday{font-size:10px;padding:3px 0}
+#rescheduleRequestForm .direct-calendar-day{min-height:34px;padding:3px 1px;gap:2px;border-radius:5px}
+#rescheduleRequestForm .direct-calendar-day strong{font-size:14px}
+#rescheduleRequestForm .direct-calendar-day small{font-size:8px}
+#rescheduleRequestForm .direct-calendar-legend{max-width:390px;margin-inline:auto;gap:6px 10px;padding:7px;font-size:10px}
+#rescheduleRequestForm .direct-calendar-legend i{width:9px;height:9px}
 .direct-calendar-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;color:#f4f7f8}
 .direct-calendar-heading>strong{font-size:20px;font-weight:750;text-align:center}
 .direct-calendar-heading .btn{display:grid;place-items:center;min-width:34px;min-height:34px;padding:0 12px;border:1px solid #45616b;border-radius:14px;background:#213940;color:#f4f7f8;font-size:36px;line-height:1}
