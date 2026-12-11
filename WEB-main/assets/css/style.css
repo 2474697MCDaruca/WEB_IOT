@@ -1440,4 +1440,4 @@ html[data-theme="light"] .sea-level-table td:first-child { color: #244b44; }
     .sea-level-summary-card, .raw-progress span { transition: none; }
 }
 
-.guest-stay-details>div:first-child dt{margin-bottom:12px}
+.guest-stay-details>div:first-child dt{margin-bottom:16px}
