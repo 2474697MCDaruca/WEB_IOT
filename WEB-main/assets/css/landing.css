@@ -1295,3 +1295,18 @@ html[data-theme="dark"] .landing-page .guest-review-card::before { filter: none;
     height: 62px;
   }
 }
+
+/* Keep the heading clear; show the complete wave only as a card accent. */
+.landing-page #guest-reviews.guest-reviews-section::before {
+  background:
+    radial-gradient(ellipse at 18% 100%, #66bcae30, transparent 43%),
+    linear-gradient(160deg, #174149 0%, #163b42 52%, #203f43 100%) !important;
+}
+.landing-page .guest-review-card::before {
+  top: 14px;
+  right: 14px;
+  width: 88px;
+  height: 69px;
+  background-position: center !important;
+  background-size: contain !important;
+}
