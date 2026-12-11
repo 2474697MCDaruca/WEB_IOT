@@ -1183,3 +1183,25 @@ html[data-theme="dark"] .landing-page .guest-review-card::before {
   filter: brightness(0) invert(1);
   opacity: .22;
 }
+
+/* Replace the circular sun accents with shoreline waves. */
+.landing-page #guest-reviews.guest-reviews-section::before {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 190'%3E%3Cpath d='M0 48c52-38 80 38 132 0s80 38 132 0 80 38 132 0 80 38 124 0M0 91c52-38 80 38 132 0s80 38 132 0 80 38 132 0 80 38 124 0M0 134c52-38 80 38 132 0s80 38 132 0 80 38 132 0 80 38 124 0' fill='none' stroke='%236fc8b8' stroke-opacity='.23' stroke-width='5'/%3E%3C/svg%3E") right 4% top 14% / min(34vw, 430px) auto no-repeat,
+    radial-gradient(ellipse at 18% 100%, #66bcae30, transparent 43%),
+    linear-gradient(160deg, #174149 0%, #163b42 52%, #203f43 100%) !important;
+}
+.landing-page .guest-review-card::before {
+  top: 13px;
+  right: 15px;
+  width: 82px;
+  height: 42px;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 56'%3E%3Cpath d='M2 18c14-14 26 14 40 0s26 14 40 0 26 14 36 0M2 38c14-14 26 14 40 0s26 14 40 0 26 14 36 0' fill='none' stroke='%2373cabc' stroke-linecap='round' stroke-width='4'/%3E%3C/svg%3E") center / contain no-repeat !important;
+  opacity: .45 !important;
+}
+html[data-theme="dark"] .landing-page .guest-review-card::before {
+  filter: none;
+  opacity: .32 !important;
+}
