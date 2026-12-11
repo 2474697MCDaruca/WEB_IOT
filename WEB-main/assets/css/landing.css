@@ -1310,3 +1310,94 @@ html[data-theme="dark"] .landing-page .guest-review-card::before { filter: none;
   background-position: center !important;
   background-size: contain !important;
 }
+
+/* Clear, consistent cards for the three reservation steps. */
+.landing-page .planning-steps {
+  display: grid;
+  gap: 14px;
+  border: 0;
+}
+.landing-page .planning-steps::before { display: none; }
+.landing-page .planning-steps article,
+.landing-page .planning-steps article:first-child,
+.landing-page .planning-steps article:hover {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr) 42px;
+  align-items: center;
+  gap: clamp(12px, 2vw, 21px);
+  min-height: 112px;
+  padding: 19px 21px;
+  border: 1px solid #9bd0c255;
+  border-radius: 15px;
+  background: linear-gradient(115deg, #ffffff12, #ffffff08), #10343a;
+  box-shadow: 0 12px 28px #041a222b, inset 0 1px #ffffff14;
+  transition: transform .2s ease, border-color .2s ease, background-color .2s ease, box-shadow .2s ease;
+}
+.landing-page .planning-steps article > span {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  padding: 0;
+  border: 1px solid #8cdbca50;
+  border-radius: 13px;
+  background: #66d4c31b;
+  color: #a5eadb;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 28px;
+  line-height: 1;
+}
+.landing-page .planning-steps article h3 {
+  margin: 0 0 7px;
+  color: #f0f8f5;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(18px, 1.7vw, 23px);
+  font-weight: 500;
+  line-height: 1.25;
+}
+.landing-page .planning-steps article p {
+  max-width: 58ch;
+  margin: 0;
+  color: #c1dad4;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.landing-page .planning-steps article > i {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid #8cdbca35;
+  border-radius: 12px;
+  background: #66d4c310;
+  color: #a5eadb;
+  font-size: 20px;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .landing-page .planning-steps article:hover {
+    transform: translateY(-2px);
+    border-color: #93dfd0a0;
+    background: linear-gradient(115deg, #ffffff19, #ffffff0d), #123c42;
+    box-shadow: 0 16px 32px #041a2238, inset 0 1px #ffffff1d;
+  }
+}
+@media (max-width: 767px) {
+  .landing-page .planning-steps { gap: 11px; }
+  .landing-page .planning-steps article,
+  .landing-page .planning-steps article:first-child,
+  .landing-page .planning-steps article:hover {
+    grid-template-columns: 44px minmax(0, 1fr) 36px;
+    gap: 11px;
+    min-height: 96px;
+    padding: 14px;
+  }
+  .landing-page .planning-steps article > span { width: 44px; height: 44px; font-size: 23px; }
+  .landing-page .planning-steps article > i { width: 36px; height: 36px; font-size: 17px; }
+  .landing-page .planning-steps article h3 { font-size: 18px; }
+  .landing-page .planning-steps article p { font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing-page .planning-steps article { transition: none; }
+}
