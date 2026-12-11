@@ -1228,3 +1228,46 @@ html[data-theme="dark"] .landing-page .guest-review-card::before { filter: none;
     background-position: right 2% top 9%, center, center !important;
   }
 }
+
+/* Keep review details readable over the dark resort background. */
+.landing-page #guest-reviews.guest-reviews-section::before {
+  background-position: right 2% top 20%, center, center !important;
+  background-size: min(17vw, 220px) auto, auto, auto !important;
+}
+.landing-page #guest-reviews .section-heading > p {
+  position: relative;
+  z-index: 1;
+  color: #effaf7 !important;
+  text-shadow: 0 1px 8px #092a30;
+}
+.landing-page #guest-reviews .review-summary {
+  background: linear-gradient(120deg, #ffffff24, #ffffff12), #1b3a40;
+  border-color: #81b7ae;
+  color: #e9f5f2;
+  box-shadow: 0 12px 30px #041a2248, inset 0 1px #ffffff30;
+}
+.landing-page #guest-reviews .review-rating-total > strong,
+.landing-page #guest-reviews .review-count-summary strong { color: #a0eadc; }
+.landing-page #guest-reviews .review-count-summary,
+.landing-page #guest-reviews .review-count-summary small { color: #d2e5e0; }
+.landing-page #guest-reviews .review-count-summary { border-color: #59827f; }
+.landing-page #guest-reviews .review-stars-summary,
+.landing-page #guest-reviews .review-stars { color: #f0c978; }
+.landing-page #guest-reviews .review-stars-summary span { color: #d8b66f; }
+.landing-page #guest-reviews .review-score { color: #d6e8e3; }
+.landing-page #guest-reviews .guest-review-card footer { color: #d6e8e3; border-color: #729b96; }
+.landing-page #guest-reviews .guest-review-card footer i { color: #91e4d0; }
+.landing-page #guest-reviews .review-pagination {
+  color: #d6e8e3;
+  border-color: #81b7ae;
+  background: linear-gradient(120deg, #ffffff20, #ffffff10), #1b3a40;
+}
+.landing-page #guest-reviews .review-page-number { color: #d6e8e3; }
+.landing-page #guest-reviews .review-page-link { color: #8fe5d4; }
+.landing-page #guest-reviews .review-caption { color: #e1efec; }
+@media (max-width: 600px) {
+  .landing-page #guest-reviews.guest-reviews-section::before {
+    background-position: right 1% top 12%, center, center !important;
+    background-size: min(25vw, 150px) auto, auto, auto !important;
+  }
+}
