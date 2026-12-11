@@ -1440,17 +1440,4 @@ html[data-theme="light"] .sea-level-table td:first-child { color: #244b44; }
     .sea-level-summary-card, .raw-progress span { transition: none; }
 }
 
-/* Keep upcoming stay details paired and evenly aligned. */
-dl.guest-stay-details{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:'room guests' 'checkin checkout' 'days days';align-items:start}
-dl.guest-stay-details>div:nth-child(1){grid-area:room}
-dl.guest-stay-details>div:nth-child(2){grid-area:checkin}
-dl.guest-stay-details>div:nth-child(3){grid-area:checkout}
-dl.guest-stay-details>div:nth-child(4){grid-area:guests}
-dl.guest-stay-details>div:nth-child(5){grid-area:days}
-@media(max-width:767px){.detail-grid.guest-stay-details{grid-template-columns:minmax(0,1fr);grid-template-areas:'room' 'checkin' 'checkout' 'guests' 'days'}}
-
-.detail-grid.guest-stay-details{max-width:780px;margin-inline:auto;text-align:center}
-
-.guest-stay-content{max-width:780px;margin-inline:auto}
-.detail-grid.guest-stay-details{max-width:none;margin:0;text-align:left}
-.guest-stay-actions{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px;margin-top:18px}
+.guest-stay-details>div:first-child dt{margin-bottom:12px}
